@@ -1,9 +1,7 @@
 <div>
-    <h3 class="text-muted fw-bold mb-1 text-center">
+    <h3 class="text-muted fw-bold mb-1 text-center bg-dark-subtle rounded-pill">
         DIRECTORIO TELEFÓNICO MINISTERIO PÚBLICO - DISTRITO FISCAL DE JUNÍN
-    </h3>
-    <br>
-    <h3 class="text-muted fw-bold mb-1 text-center">
+        <br>
         CENTRAL DF JUNIN: 064-602987
     </h3>
     <hr>
