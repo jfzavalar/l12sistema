@@ -673,7 +673,7 @@
                                                 </a>
                                             </li> --}}
                                     @endcan
-                                    @can('mpfn.intranet.atencionesincidencias.index')
+                                    {{-- @can('mpfn.intranet.atencionesincidencias.index')
                                         <li class="nav-item">
                                             <a class="nav-link ms-3 {{ request()->routeIs('mpfn.intranet.atencionesserviciosdetalles.index') ? 'active bg-primary text-white fw-bold rounded-pill' : 'text-white' }}"
                                                 href="{{ route('mpfn.intranet.atencionesserviciosdetalles.index') }}">
@@ -681,7 +681,7 @@
                                                 <p>INF-Incidencias</p>
                                             </a>
                                         </li>
-                                    @endcan
+                                    @endcan --}}
                                     {{-- <li class="nav-item">
                                         <a class="nav-link ms-3 {{ request()->routeIs('mpfn.intranet.atencionesserviciosdetalles.index') ? 'active bg-primary text-white fw-bold rounded-pill' : 'text-white' }}"
                                             href="{{ route('mpfn.intranet.atencionesserviciosdetalles.index') }}">

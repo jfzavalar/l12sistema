@@ -1,4 +1,7 @@
 <div>
+    <h1 class="h2">
+        <i class="fa-solid fa-users-between-lines"></i> TICKETS: SERVICIOS - INCIDENCIAS Y SOLICITUDES
+    </h1>
     <div class="card">
         <div class="card-body">
             <div class="table-responsive-xl">
@@ -6,14 +9,17 @@
 
                     <div class="col-xl-4">
                         <div class="input-group input-group-sm mb-2">
-                            <span class="input-group-text fw-bold" id="basic-addon2">Total: {{ $lista_servicios->total() }}</span>
-                            <input type="text" id="txtsearcservicio" class="form-control form-control-sm" wire:model.live="searchservicios" placeholder="Buscar por SERVICIO">
+                            <span class="input-group-text fw-bold" id="basic-addon2">Total:
+                                {{ $lista_servicios->total() }}</span>
+                            <input type="text" id="txtsearcservicio" class="form-control form-control-sm"
+                                wire:model.live="searchservicios" placeholder="Buscar por SERVICIO">
                             {{-- @can('mpfn.rrhh.personal.create') --}}
-                                <button type="button" id="btnnuevoservicio" class="btn btn-primary btn-sm" wire:click="nuevo_servicio">
-                                    <i class="fa-solid fa-file"></i> Nuevo
-                                </button>
+                            <button type="button" id="btnnuevoservicio" class="btn btn-primary btn-sm"
+                                wire:click="nuevo_servicio">
+                                <i class="fa-solid fa-file"></i> Nuevo
+                            </button>
                             {{-- @endcan --}}
-                            
+
                         </div>
                         {{ $lista_servicios->links() }}
                         <table class="table table-striped table-hover table-sm table-xsmall">
@@ -35,10 +41,12 @@
                                         <td>{{ $item->servicio }}</td>
                                         <td class="text-end">
                                             <div class="btn-group" role="group" aria-label="Basic example">
-                                                <button type="button" class="btn btn-success btn-xs me-2" wire:click="editar_servicio({{ $item->id }})">
+                                                <button type="button" class="btn btn-success btn-xs me-2"
+                                                    wire:click="editar_servicio({{ $item->id }})">
                                                     <i class="fa-solid fa-pen-to-square me-1"></i>Editar
                                                 </button>
-                                                <button type="button" class="btn btn-info btn-xs me-2" wire:click="listar_servicios_detalle({{ $item->id }})">
+                                                <button type="button" class="btn btn-info btn-xs me-2"
+                                                    wire:click="listar_servicios_detalle({{ $item->id }})">
                                                     <i class="fa-solid fa-list me-1"></i>Listar detalles
                                                 </button>
                                                 <button type="button" class="btn btn-danger btn-xs">
@@ -67,13 +75,17 @@
 
                     <div class="col-xl-8">
                         <div class="input-group input-group-sm mb-2">
-                            <span class="input-group-text fw-bold" id="basic-addon2">Total: {{ $lista_servicios_detalles->total() }}</span>
-                            <input type="text" id="txtsearchdetalle" class="form-control form-control-sm" wire:model.live="searchserviciosdetalles" placeholder="Buscar por INCIDENCIA / SOLICITUD">
+                            <span class="input-group-text fw-bold" id="basic-addon2">Total:
+                                {{ $lista_servicios_detalles->total() }}</span>
+                            <input type="text" id="txtsearchdetalle" class="form-control form-control-sm"
+                                wire:model.live="searchserviciosdetalles"
+                                placeholder="Buscar por INCIDENCIA / SOLICITUD">
                             @if ($servicio_id)
-                                <button type="button" id="btnnuevo" class="btn btn-primary btn-sm" wire:click="nuevo_servicio_detalle">
+                                <button type="button" id="btnnuevo" class="btn btn-primary btn-sm"
+                                    wire:click="nuevo_servicio_detalle">
                                     <i class="fa-solid fa-file"></i> Nuevo
                                 </button>
-                            @endif                           
+                            @endif
                         </div>
                         {{ $lista_servicios_detalles->links() }}
                         <table class="table table-striped table-hover table-sm table-xsmall">
@@ -103,7 +115,8 @@
                                         <td>{{ $item->respuesta }}</td>
                                         <td class="text-end">
                                             <div class="btn-group" role="group" aria-label="Basic example">
-                                                <button type="button" class="btn btn-success btn-xs me-2" wire:click="editar_servicio_detalle({{ $item->id }})">
+                                                <button type="button" class="btn btn-success btn-xs me-2"
+                                                    wire:click="editar_servicio_detalle({{ $item->id }})">
                                                     <i class="fa-solid fa-pen-to-square me-1"></i>Editar
                                                 </button>
                                                 <button type="button" class="btn btn-danger btn-xs">
@@ -135,7 +148,8 @@
     </div>
 
     <!-- MODAL NUEVO EDITAR SERVICIO -->
-    <div class="modal fade @if($modal_abierto_servicio) show d-block @endif" id="NuevoEditarServicioModal" tabindex="-1">
+    <div class="modal fade @if ($modal_abierto_servicio) show d-block @endif" id="NuevoEditarServicioModal"
+        tabindex="-1">
         <div class="modal-dialog modal-ms">
             <div class="modal-content">
                 <form wire:submit.prevent="{{ $funcionGuardarActualizarServicio }}">
@@ -149,7 +163,8 @@
                         <div class="row">
                             <div class="col-xl-12">
                                 <label for="txtservicio" class="fw-bold fs-6">SERVICIO:</label>
-                                <input id="txtservicio" type="text" class="form-control form-control-sm" wire:model="servicio">
+                                <input id="txtservicio" type="text" class="form-control form-control-sm"
+                                    wire:model="servicio">
                             </div>
                         </div>
                     </div>
@@ -167,7 +182,8 @@
     </div>
 
     <!-- MODAL NUEVO EDITAR SERVICIO DETALLE-->
-    <div class="modal fade @if($modal_abierto_servicio_detalle) show d-block @endif bg-secondary bg-opacity-75" tabindex="-1">
+    <div class="modal fade @if ($modal_abierto_servicio_detalle) show d-block @endif bg-secondary bg-opacity-75"
+        tabindex="-1">
         <div class="modal-dialog modal-ms">
             <div class="modal-content">
                 <form wire:submit.prevent="{{ $funcionGuardarActualizarServicio }}">
@@ -181,11 +197,13 @@
                         <div class="row">
                             <div class="col-xl-12">
                                 <label for="txtdetalle" class="fw-bold fs-6">SERVICIO</label>
-                                <input id="txtdetalle" type="text" class="form-control form-control-sm" wire:model="incidencia_solicitud_servicio" readonly>
+                                <input id="txtdetalle" type="text" class="form-control form-control-sm"
+                                    wire:model="incidencia_solicitud_servicio" readonly>
                             </div>
                             <div class="col-xl-12">
                                 <label for="cmbtipo" class="fw-bold fs-6">TIPO</label>
-                                <select id="cmbtipo" class="form-select form-select-sm" wire:model="incidencia_solicitud_tipo_desc">
+                                <select id="cmbtipo" class="form-select form-select-sm"
+                                    wire:model="incidencia_solicitud_tipo_desc">
                                     <option value="">Selecciona...</option>
                                     <option value="INCIDENCIA">INCIDENCIA</option>
                                     <option value="SOLICITUD">SOLICITUD</option>
@@ -193,11 +211,13 @@
                             </div>
                             <div class="col-xl-12">
                                 <label for="cmbincsol" class="fw-bold fs-6">INCIDENCIA / SOLICITUD</label>
-                                <input id="cmbincsol" type="text" class="form-control form-control-sm" wire:model="incidencia_solicitud">
+                                <input id="cmbincsol" type="text" class="form-control form-control-sm"
+                                    wire:model="incidencia_solicitud">
                             </div>
                             <div class="col-xl-12">
                                 <label for="txtrespuesta" class="fw-bold fs-6">RESPUESTA</label>
-                                <input id="txtrespuesta" type="text" class="form-control form-control-sm" wire:model="incidencia_solicitud_respuesta">
+                                <input id="txtrespuesta" type="text" class="form-control form-control-sm"
+                                    wire:model="incidencia_solicitud_respuesta">
                             </div>
                         </div>
                     </div>
@@ -205,7 +225,8 @@
                         <button type="submit" class="btn btn-{{ $colorBotonGuardarActualizar }} btn-sm">
                             <i class="fa-solid fa-floppy-disk me-1"></i>{{ $textoBotonGuardarActualizar }}
                         </button>
-                        <button type="button" class="btn btn-secondary btn-sm" wire:click="cerrar_nuevo_servicio_detalle">
+                        <button type="button" class="btn btn-secondary btn-sm"
+                            wire:click="cerrar_nuevo_servicio_detalle">
                             <i class="fa-solid fa-square-xmark me-1"></i>Cerrar
                         </button>
                     </div>
