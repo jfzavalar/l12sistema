@@ -11,7 +11,8 @@ use Illuminate\Http\Request;
 
 class FirmasdigitalesController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return view('procesos.informatica.firmasdigitales.index');
     }
 
@@ -19,13 +20,13 @@ class FirmasdigitalesController extends Controller
     {
         $instanciaTbl = InformaticasFirmasToken::findOrFail($id);
 
-        $ipersonal = Personale::where('activo','1')->where('persona_dni',$instanciaTbl->dni)->first();
+        $ipersonal = Personale::where('activo', '1')->where('persona_dni', $instanciaTbl->dni)->first();
 
-        $pdf = Pdf::loadView('pdf.informatica.token-acta', compact('instanciaTbl','ipersonal'));
+        $pdf = Pdf::loadView('pdf.informatica.token-acta', compact('instanciaTbl', 'ipersonal'));
 
         //Mostrar PDF
-        return $pdf->stream('token_'.$instanciaTbl->dni.'.pdf');
-        
+        return $pdf->stream('token_' . $instanciaTbl->dni . '.pdf');
+
         //Descargar PDF
         // return response()->streamDownload(function () use ($pdf) {
         //     echo $pdf->stream();

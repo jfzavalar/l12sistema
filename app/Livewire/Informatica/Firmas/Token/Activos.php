@@ -55,14 +55,14 @@ class Activos extends Component
     public $colorAgregar;
 
     //Variables PARA OCULTAR Y MOSTRAR TXT_OTROS
-    public $mostrarotrosp = "d-none", $mostrarotrosc = "d-none",$mostrarcargafoto = "d-none";
+    public $mostrarotrosp = "d-none", $mostrarotrosc = "d-none", $mostrarcargafoto = "d-none";
 
     //Variables bloquear de secciones
-    public $seccionFoto, $seccionPersona, $seccionPersonal,$seccionToken;
+    public $seccionFoto, $seccionPersona, $seccionPersonal, $seccionToken;
 
     // Variable de función Guardar o Actualizar
     public $funcionGuardarActualizar;
-    
+
     public $pdf;
 
     public $avatar;
@@ -70,100 +70,109 @@ class Activos extends Component
     // Variables para filtrar
 
     // Variables de búsqueda
-    public $search, $searchi,$searchhistorial, $searchpersonas, $searchsedes,$searchdependencias,$searchdespachos,$searchcargos,$searchtokens;
+    public $search, $searchi, $searchhistorial, $searchpersonas, $searchsedes, $searchdependencias, $searchdespachos, $searchcargos, $searchtokens;
 
-    public function updatingSearch(){
+    public function updatingSearch()
+    {
         $this->resetPage('firmastokensPage');
     }
-    public function updatingSearchi(){
+    public function updatingSearchi()
+    {
         $this->resetPage('personalesiPage');
     }
-    public function updatingSearchhistorial(){
+    public function updatingSearchhistorial()
+    {
         $this->resetPage('historialPage');
     }
-    public function updatingSearchpersonas(){
+    public function updatingSearchpersonas()
+    {
         $this->resetPage('personasPage');
     }
-    public function updatingSearchsedes(){
+    public function updatingSearchsedes()
+    {
         $this->resetPage('sedesPage');
     }
-    public function updatingSearchdependencias(){
+    public function updatingSearchdependencias()
+    {
         $this->resetPage('dependenciasPage');
     }
-    public function updatingSearchdespachos(){
+    public function updatingSearchdespachos()
+    {
         $this->resetPage('despachosPage');
     }
-    public function updatingSearchcargos(){
+    public function updatingSearchcargos()
+    {
         $this->resetPage('cargosPage');
     }
-    public function updatingSearchtokens(){
+    public function updatingSearchtokens()
+    {
         $this->resetPage('tokensPage');
     }
 
     public $persona_id,
-            $dni,
-            $datos,
-            $appaterno,
-            $apmaterno,
-            $nombres,
-            $genero,
-            $estadocivil,
-            $fechanacimiento,
-            $celpersonal,
-            $correopersonal,
-            $foto,$fotoactual,$inputFileKey,
-            $activo,
-            $created_user,
-            $updated_user,
-            $created_at,
-            $updated_at;
+        $dni,
+        $datos,
+        $appaterno,
+        $apmaterno,
+        $nombres,
+        $genero,
+        $estadocivil,
+        $fechanacimiento,
+        $celpersonal,
+        $correopersonal,
+        $foto, $fotoactual, $inputFileKey,
+        $activo,
+        $created_user,
+        $updated_user,
+        $created_at,
+        $updated_at;
 
     public $personal_id,
-            $persona_dni,
-            $regimen,
-            $tipo_regimen,
-            $cargo,
-            $cargo_condicion,
+        $persona_dni,
+        $regimen,
+        $tipo_regimen,
+        $cargo,
+        $cargo_condicion,
 
-            $codsedeorigen,
-            $sedeorigen,
-            $coddependenciaorigen,
-            $dependenciaorigen,
-            $coddespachoorigen,
-            $despachoorigen,
+        $codsedeorigen,
+        $sedeorigen,
+        $coddependenciaorigen,
+        $dependenciaorigen,
+        $coddespachoorigen,
+        $despachoorigen,
 
-            $codsededestino,
-            $sededestino,
-            $coddependenciadestino,
-            $dependenciadestino,
-            $coddespachodestino,
-            $despachodestino,           
-            $celinstitucional,            
-            $correoinstitucional,            
-            $numero_convocatoria,
-            $tipo_documento,
-            $fecha_inicio,
-            $fecha_fin,
-            $ruta_documento;
+        $codsededestino,
+        $sededestino,
+        $coddependenciadestino,
+        $dependenciadestino,
+        $coddespachodestino,
+        $despachodestino,
+        $celinstitucional,
+        $correoinstitucional,
+        $numero_convocatoria,
+        $tipo_documento,
+        $fecha_inicio,
+        $fecha_fin,
+        $ruta_documento;
 
     public $firma_token_id,
-            $token_codigo,          
-            $asignacion,
-            $fecha_expiracion,
-            $verificar,
-            $observacion;
+        $token_codigo,
+        $asignacion,
+        $fecha_expiracion,
+        $verificar,
+        $observacion;
 
     public $token_id,
-            $codigo,
-            $equipo,
-            $modelo,
-            $operativo,
-            $asignado;
+        $codigo,
+        $equipo,
+        $modelo,
+        $operativo,
+        $asignado;
 
     public $pdf_acta;
 
 
-    Public $filtro_firma,$filtro_asignacion,$filtro_verificar;
+    public $filtro_firma, $filtro_asignacion, $filtro_verificar;
 
     public function filtrarTotal($value = null)
     {
@@ -203,7 +212,7 @@ class Activos extends Component
     public function filtrarNoVerificados($value = null)
     {
         $this->resetFiltros();
-        $this->filtro_verificar = 0; 
+        $this->filtro_verificar = 0;
     }
 
     private function resetFiltros()
@@ -264,17 +273,17 @@ class Activos extends Component
             ")
             ->first();
 
-        $lista_historial = InformaticasFirmasToken::where('token_id',$this->token_id)
+        $lista_historial = InformaticasFirmasToken::where('token_id', $this->token_id)
             ->when($this->searchpersonas !== '', function ($query) {
                 $query->where(function ($q) {
                     $q->where('dni', 'like', '%' . $this->searchhistorial . '%')
-                    ->orWhere('datos', 'like', '%' . $this->searchhistorial . '%');
+                        ->orWhere('datos', 'like', '%' . $this->searchhistorial . '%');
                 });
             })
-            ->orderBy('id','desc')
-            ->paginate(10,['*'],'historialPaginate');
+            ->orderBy('id', 'desc')
+            ->paginate(10, ['*'], 'historialPaginate');
 
-        $lista_personas = Persona::join('personales','personas.id','=','personales.persona_id')
+        $lista_personas = Persona::join('personales', 'personas.id', '=', 'personales.persona_id')
             ->select(
                 'personas.*',
                 'personales.persona_id',
@@ -294,96 +303,120 @@ class Activos extends Component
             )
             // ->where('personales.tipo_documento','CONTRATO')
             ->where('personales.activo', "1")
-            ->where('personas.activo','1')
+            ->where('personas.activo', '1')
             ->when($this->searchpersonas !== '', function ($query) {
                 $query->where(function ($q) {
                     $q->where('personas.dni', 'like', '%' . $this->searchpersonas . '%')
-                    ->orWhere('personas.datos', 'like', '%' . $this->searchpersonas . '%');
+                        ->orWhere('personas.datos', 'like', '%' . $this->searchpersonas . '%');
                 });
             })
             ->orderBy('personas.datos')
-            ->paginate(15,['*'],'personasPage');
+            ->paginate(15, ['*'], 'personasPage');
 
-        $lista_sedes = Personales_sede::select('id','nombre','nombred')
-            ->where('activo','1')
-            ->where('nombre','like','%' . $this->searchsedes . '%')
+        $lista_sedes = Personales_sede::select('id', 'nombre', 'nombred')
+            ->where('activo', '1')
+            ->where('nombre', 'like', '%' . $this->searchsedes . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(15,['*'], 'sedesPage');
-            
-        $lista_dependencias = Personales_dependencia::select('id','nombre')
-            ->where('activo','1')
-            ->where('sede_id',$this->codsededestino)
-            ->where('nombre','like','%' . $this->searchdependencias . '%')
+            ->paginate(15, ['*'], 'sedesPage');
+
+        $lista_dependencias = Personales_dependencia::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('sede_id', $this->codsededestino)
+            ->where('nombre', 'like', '%' . $this->searchdependencias . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(10,['*'], 'dependenciasPage');
+            ->paginate(10, ['*'], 'dependenciasPage');
 
-        $lista_despachos = Personales_despacho::select('id','nombre')
-            ->where('activo','1')
-            ->where('nombre','like','%' . $this->searchdespachos . '%')
+        $lista_despachos = Personales_despacho::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('nombre', 'like', '%' . $this->searchdespachos . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(10,['*'], 'despachosPage');
+            ->paginate(10, ['*'], 'despachosPage');
 
-        $lista_cargos = Personales_cargo::select('id','nombre')
-            ->where('activo','1')
-            ->where('nombre','like','%' . $this->searchcargos . '%')
+        $lista_cargos = Personales_cargo::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('nombre', 'like', '%' . $this->searchcargos . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(10,['*'], 'cargosPage');
+            ->paginate(10, ['*'], 'cargosPage');
 
-        $lista_bienes_tokens = InformaticasBienesToken::where('activo','1')
-            ->where('asignado','0')
-            ->where('codigo','like','%' . $this->searchtokens . '%')
+        $lista_bienes_tokens = InformaticasBienesToken::where('activo', '1')
+            ->where('asignado', '0')
+            ->where('codigo', 'like', '%' . $this->searchtokens . '%')
             ->orderBy('codigo')
-            ->paginate(10,['*'],'tokensPage');
+            ->paginate(10, ['*'], 'tokensPage');
 
-        return view('livewire.informatica.firmas.token.activos',
-            compact('lista_activos','lista_personas','lista_historial',
-                    'lista_sedes','lista_dependencias','lista_despachos','lista_bienes_tokens','lista_cargos','estadisticas'));
+        return view(
+            'livewire.informatica.firmas.token.activos',
+            compact(
+                'lista_activos',
+                'lista_personas',
+                'lista_historial',
+                'lista_sedes',
+                'lista_dependencias',
+                'lista_despachos',
+                'lista_bienes_tokens',
+                'lista_cargos',
+                'estadisticas'
+            )
+        );
     }
 
     private function queryConFiltros()
     {
         return InformaticasFirmasToken::where('activo', '1')
 
-            ->when($this->search, fn($q) =>
-                $q->where(fn($q2) =>
+            ->when(
+                $this->search,
+                fn($q) =>
+                $q->where(
+                    fn($q2) =>
                     $q2->where('dni', 'like', "%{$this->search}%")
-                    ->orWhere('datos', 'like', "%{$this->search}%")
+                        ->orWhere('datos', 'like', "%{$this->search}%")
                 )
             )
 
-            ->when($this->filtro_firma === 'con', fn($q) =>
+            ->when(
+                $this->filtro_firma === 'con',
+                fn($q) =>
                 $q->whereNotNull('ruta_documento')
-                ->where('ruta_documento', '<>', '')
+                    ->where('ruta_documento', '<>', '')
             )
 
-            ->when($this->filtro_firma === 'sin', fn($q) =>
-                $q->where(fn($q2) =>
+            ->when(
+                $this->filtro_firma === 'sin',
+                fn($q) =>
+                $q->where(
+                    fn($q2) =>
                     $q2->whereNull('ruta_documento')
-                    ->orWhere('ruta_documento', '')
+                        ->orWhere('ruta_documento', '')
                 )
             )
 
-            ->when($this->filtro_asignacion, fn($q) =>
+            ->when(
+                $this->filtro_asignacion,
+                fn($q) =>
                 $q->where('asignacion', $this->filtro_asignacion)
             )
 
-            ->when($this->filtro_verificar !== null, fn($q) =>
+            ->when(
+                $this->filtro_verificar !== null,
+                fn($q) =>
                 $q->where('verificar', $this->filtro_verificar)
             );
     }
 
-    protected function rules(){
+    protected function rules()
+    {
         return [
-                    'dni' => [
-                    'required',
-                    'string',
-                    Rule::unique('personas', 'dni')
-                        ->ignore($this->persona_id, 'id')
-                ],
+            'dni' => [
+                'required',
+                'string',
+                Rule::unique('personas', 'dni')
+                    ->ignore($this->persona_id, 'id')
+            ],
             'nombres' => 'required',
             'appaterno' => 'required',
             'apmaterno' => 'required',
@@ -426,7 +459,8 @@ class Activos extends Component
         // 'pdf_acta.max' => 'El archivo no debe superar 5MB.',
     ];
 
-    public function nuevo(){
+    public function nuevo()
+    {
         $this->resetValidation();   // ← limpia los errores
         $this->resetErrorBag();     // ← opcional extra seguridad
 
@@ -436,7 +470,7 @@ class Activos extends Component
         $this->fotoactual = null;
         $this->inputFileKey = rand();
 
-        $this->funcionGuardarActualizar="guardar";
+        $this->funcionGuardarActualizar = "guardar";
 
         $this->mostrarBtnBuscarDni = "d-none";
 
@@ -493,7 +527,6 @@ class Activos extends Component
                 $itoken->update([
                     'asignado' => '1',
                 ]);
-
             });
 
             // $this->resetExcept('searchPersonal');
@@ -507,7 +540,6 @@ class Activos extends Component
 
             // Evento para cerrar el modal
             $this->dispatch('cerrar-modal', id: 'nuevoEditarModal');
-
         } catch (\Throwable $e) {
 
             report($e);
@@ -535,7 +567,7 @@ class Activos extends Component
         $this->fotoactual = null;
         $this->inputFileKey = rand();
 
-        $this->funcionGuardarActualizar="actualizar";
+        $this->funcionGuardarActualizar = "actualizar";
 
         $this->colorHeaderModal = "success-subtle";
         $this->textoHeaderModal = "EDITAR";
@@ -555,73 +587,51 @@ class Activos extends Component
 
         $this->firma_token_id = $ifirmatoken->id;
         $this->token_id = $ifirmatoken->token_id;
-        $this->persona_id = $ifirmatoken->persona_id;
+        $this->persona_id = $ifirmatoken->id;
         $this->dni = $ifirmatoken->dni;
-        $this->datos = $ifirmatoken->persona_datos;
+        $this->datos = $ifirmatoken->datos;
+        $this->nombres = $ifirmatoken->nombres;
+        $this->appaterno = $ifirmatoken->appaterno;
+        $this->apmaterno = $ifirmatoken->apmaterno;
+        $this->celpersonal = $ifirmatoken->celpersonal;
+        $this->correopersonal = $ifirmatoken->correopersonal;
+
+        $this->personal_id = $ifirmatoken->id;
+        $this->regimen = $ifirmatoken->regimen;
+        $this->tipo_regimen = $ifirmatoken->tipo_regimen;
+        $this->cargo = $ifirmatoken->cargo;
+        $this->cargo_condicion = $ifirmatoken->cargo_condicion;
+
+        $this->codsedeorigen = $ifirmatoken->codsedeorigen;
+        $this->sedeorigen = $ifirmatoken->sedeorigen;
+        $this->coddependenciaorigen = $ifirmatoken->coddependenciaorigen;
+        $this->dependenciaorigen = $ifirmatoken->dependenciaorigen;
+        $this->coddespachoorigen = $ifirmatoken->coddespachoorigen;
+        $this->despachoorigen = $ifirmatoken->despachoorigen;
+
+        $this->codsededestino = $ifirmatoken->codsededestino;
+        $this->sededestino = $ifirmatoken->sededestino;
+        $this->coddependenciadestino = $ifirmatoken->coddependenciadestino;
+        $this->dependenciadestino = $ifirmatoken->dependenciadestino;
+        $this->coddespachodestino = $ifirmatoken->coddespachodestino;
+        $this->despachodestino = $ifirmatoken->despachodestino;
+
+        $this->celinstitucional = $ifirmatoken->celinstitucional;
+        $this->correoinstitucional = $ifirmatoken->correoinstitucional;
+
+        $this->fotoactual = $ifirmatoken->foto;
         $this->personal_id = $ifirmatoken->personal_id;
         $this->fecha_expiracion = $ifirmatoken->fecha_expiracion;
         $this->observacion = $ifirmatoken->observacion;
 
         // ===== DATOS FIRMA TOKEN =====
         $itoken = InformaticasBienesToken::findOrFail($this->token_id);
-        
+
         $this->token_codigo = $itoken->codigo;
         $this->equipo = $itoken->equipo;
         $this->modelo = $itoken->modelo;
         $this->operativo = $itoken->operativo;
         $this->asignado = $itoken->asignado;
-
-        // ===== DATOS PERSONA =====
-        if ($ifirmatoken->dni) {
-
-            $ipersona = Persona::where('dni', $ifirmatoken->dni)
-                ->where('activo','1')
-                ->first();
-
-            if (!$ipersona) {
-                session()->flash('error', 'Persona no encontrada');
-                return;
-            }
-
-            $this->persona_id = $ipersona->id;
-            $this->dni = $ipersona->dni;
-            $this->datos = $ipersona->datos;
-            $this->nombres = $ipersona->nombres;
-            $this->appaterno = $ipersona->appaterno;
-            $this->apmaterno = $ipersona->apmaterno;
-            $this->celpersonal = $ipersona->celpersonal;
-            $this->correopersonal = $ipersona->correopersonal;
-            $this->fotoactual = $ipersona->foto;
-
-            // SOLO después de validar
-            $ipersonal = Personale::where([['persona_dni', $this->dni],['activo','1']])
-                ->where('activo','1')
-                ->first();
-
-            if ($ipersonal) {
-                $this->personal_id = $ipersonal->id;
-                $this->regimen = $ipersonal->regimen;
-                $this->tipo_regimen = $ipersonal->tipo_regimen;
-                $this->cargo = $ipersonal->cargo;
-
-                $this->codsedeorigen = $ipersonal->codsedeorigen;
-                $this->sedeorigen = $ipersonal->sedeorigen;
-                $this->coddependenciaorigen = $ipersonal->coddependenciaorigen;
-                $this->dependenciaorigen = $ipersonal->dependenciaorigen;
-                $this->coddespachoorigen = $ipersonal->coddespachoorigen;
-                $this->despachoorigen = $ipersonal->despachoorigen;
-
-                $this->codsededestino = $ipersonal->codsededestino;
-                $this->sededestino = $ifirmatoken->sededestino;
-                $this->coddependenciadestino = $ipersonal->coddependenciadestino;
-                $this->dependenciadestino = $ifirmatoken->dependenciadestino;
-                $this->coddespachodestino = $ipersonal->coddespachodestino;
-                $this->despachodestino = $ifirmatoken->despachodestino;
-
-                $this->celinstitucional = $ipersonal->celinstitucional;
-                $this->correoinstitucional = $ipersonal->correoinstitucional;
-            }
-        }
 
         // ABRIR MODAL NUEVO EDITAR
         $this->modalNuevoEditarAbrir = true;
@@ -640,6 +650,13 @@ class Activos extends Component
             $ifirmatoken->update([
                 'persona_id' => $this->persona_id,
                 'dni' => $this->dni,
+                'nombres' => $this->nombres,
+                'appaterno' => $this->appaterno,
+                'apmaterno' => $this->apmaterno,
+                'celpersonal' => $this->celpersonal,
+                'celinstitucional' => $this->celinstitucional,
+                'correopersonal' => $this->correopersonal,
+                'correoinstitucional' => $this->correoinstitucional,
                 'datos' => $this->datos,
                 'personal_id' => $this->personal_id,
                 'codsedeorigen' => $this->codsedeorigen,
@@ -654,6 +671,10 @@ class Activos extends Component
                 'dependenciadestino' => $this->dependenciadestino,
                 'coddespachodestino' => $this->coddespachodestino,
                 'despachodestino' => $this->despachodestino,
+                'regimen' => $this->regimen,
+                'tipo_regimen' => $this->tipo_regimen,
+                'cargo' => $this->cargo,
+                'cargo_condicion' => $this->cargo_condicion,
                 'token_id' => $this->token_id,
                 'token_codigo' => $this->token_codigo,
                 'asignacion' => "ASIGNACION",
@@ -670,7 +691,6 @@ class Activos extends Component
             );
 
             $this->dispatch('cerrar-modal', id: 'nuevoEditarModal');
-
         } catch (\Throwable $e) {
 
             report($e);
@@ -687,7 +707,8 @@ class Activos extends Component
         $this->modalNuevoEditarAbrir = false;
     }
 
-    public function desactivar(InformaticasFirmasToken $ibien){
+    public function desactivar(InformaticasFirmasToken $ibien)
+    {
         try {
             $usuario = auth()->user()->datos; // Mejor que usar propiedad pública
 
@@ -713,11 +734,11 @@ class Activos extends Component
         $this->modalNuevoEditarAbrir = false;
 
         $this->dispatch(
-                'alerta-cancelar',
-                titulo: 'Cancelar',
-                mensaje: 'Se canceló la operación.',
-                tipo: 'error'
-            );
+            'alerta-cancelar',
+            titulo: 'Cancelar',
+            mensaje: 'Se canceló la operación.',
+            tipo: 'error'
+        );
     }
 
     // ============================================================================================================================
@@ -735,7 +756,7 @@ class Activos extends Component
         $this->fotoactual = null;
         $this->inputFileKey = rand();
 
-        $this->funcionGuardarActualizar="guardar_devolucion";
+        $this->funcionGuardarActualizar = "guardar_devolucion";
 
         $this->mostrarBtnBuscarDni = "d-none";
 
@@ -765,7 +786,7 @@ class Activos extends Component
 
         // ===== DATOS FIRMA TOKEN =====
         $itoken = InformaticasBienesToken::findOrFail($this->token_id);
-        
+
         $this->token_codigo = $itoken->codigo;
         $this->equipo = $itoken->equipo;
         $this->modelo = $itoken->modelo;
@@ -776,7 +797,7 @@ class Activos extends Component
         if ($ifirmatoken->dni) {
 
             $ipersona = Persona::where('dni', $ifirmatoken->dni)
-                ->where('activo','1')
+                ->where('activo', '1')
                 ->first();
 
             if (!$ipersona) {
@@ -795,8 +816,8 @@ class Activos extends Component
             $this->fotoactual = $ipersona->foto;
 
             // SOLO después de validar
-            $ipersonal = Personale::where([['persona_dni', $this->dni],['activo','1']])
-                ->where('activo','1')
+            $ipersonal = Personale::where([['persona_dni', $this->dni], ['activo', '1']])
+                ->where('activo', '1')
                 ->first();
 
             if ($ipersonal) {
@@ -836,53 +857,52 @@ class Activos extends Component
 
             DB::transaction(function () {
 
-            $usuario = auth()->user()->datos;
+                $usuario = auth()->user()->datos;
 
-            // Desactivar anterior
-            $ifirmatoken = InformaticasFirmasToken::findOrFail($this->firma_token_id);
-            $ifirmatoken->update([
-                'activo' => '0',
-            ]);
+                // Desactivar anterior
+                $ifirmatoken = InformaticasFirmasToken::findOrFail($this->firma_token_id);
+                $ifirmatoken->update([
+                    'activo' => '0',
+                ]);
 
-            // Liberar token
-            $itoken = InformaticasBienesToken::findOrFail($this->token_id);
-            $itoken->update([
-                'asignado' => '0',
-            ]);
+                // Liberar token
+                $itoken = InformaticasBienesToken::findOrFail($this->token_id);
+                $itoken->update([
+                    'asignado' => '0',
+                ]);
 
-            // Guardar PDF correctamente
-            $rutaDocumento = $this->guardar_acta();
+                // Guardar PDF correctamente
+                $rutaDocumento = $this->guardar_acta();
 
-            // Crear devolución
-            InformaticasFirmasToken::create([
-                'persona_id' => $this->persona_id,
-                'dni' => $this->dni,
-                'datos' => $this->datos,
-                'personal_id' => $this->personal_id,
-                'codsedeorigen' => $this->codsedeorigen,
-                'sedeorigen' => $this->sedeorigen,
-                'coddependenciaorigen' => $this->coddependenciaorigen,
-                'dependenciaorigen' => $this->dependenciaorigen,
-                'coddespachoorigen' => $this->coddespachoorigen,
-                'despachoorigen' => $this->despachoorigen,
-                'codsededestino' => $this->codsededestino,
-                'sededestino' => $this->sededestino,
-                'coddependenciadestino' => $this->coddependenciadestino,
-                'dependenciadestino' => $this->dependenciadestino,
-                'coddespachodestino' => $this->coddespachodestino,
-                'despachodestino' => $this->despachodestino,
-                'token_id' => $this->token_id,
-                'token_codigo' => $this->token_codigo,
-                'asignacion' => "DEVOLUCION",
-                'fecha_expiracion' => $this->fecha_expiracion,
-                'observacion' => $this->observacion,
-                'ruta_documento' => $rutaDocumento, // 🔥 FIX
-                'activo' => '1',
-                'created_user' => $usuario,
-                'updated_user' => $usuario,
-            ]);
-
-        });
+                // Crear devolución
+                InformaticasFirmasToken::create([
+                    'persona_id' => $this->persona_id,
+                    'dni' => $this->dni,
+                    'datos' => $this->datos,
+                    'personal_id' => $this->personal_id,
+                    'codsedeorigen' => $this->codsedeorigen,
+                    'sedeorigen' => $this->sedeorigen,
+                    'coddependenciaorigen' => $this->coddependenciaorigen,
+                    'dependenciaorigen' => $this->dependenciaorigen,
+                    'coddespachoorigen' => $this->coddespachoorigen,
+                    'despachoorigen' => $this->despachoorigen,
+                    'codsededestino' => $this->codsededestino,
+                    'sededestino' => $this->sededestino,
+                    'coddependenciadestino' => $this->coddependenciadestino,
+                    'dependenciadestino' => $this->dependenciadestino,
+                    'coddespachodestino' => $this->coddespachodestino,
+                    'despachodestino' => $this->despachodestino,
+                    'token_id' => $this->token_id,
+                    'token_codigo' => $this->token_codigo,
+                    'asignacion' => "DEVOLUCION",
+                    'fecha_expiracion' => $this->fecha_expiracion,
+                    'observacion' => $this->observacion,
+                    'ruta_documento' => $rutaDocumento, // 🔥 FIX
+                    'activo' => '1',
+                    'created_user' => $usuario,
+                    'updated_user' => $usuario,
+                ]);
+            });
 
             // $this->resetExcept('searchPersonal');
 
@@ -895,7 +915,6 @@ class Activos extends Component
 
             // Evento para cerrar el modal
             $this->dispatch('cerrar-modal', id: 'nuevoEditarModal');
-
         } catch (\Throwable $e) {
 
             report($e);
@@ -913,7 +932,8 @@ class Activos extends Component
         $this->modalNuevoEditarAbrir = false;
     }
 
-    public function nuevo_reasignacion($firmatoken_id){
+    public function nuevo_reasignacion($firmatoken_id)
+    {
         $this->resetValidation();   // ← limpia los errores
         $this->resetErrorBag();     // ← opcional extra seguridad
 
@@ -923,7 +943,7 @@ class Activos extends Component
         $this->fotoactual = null;
         $this->inputFileKey = rand();
 
-        $this->funcionGuardarActualizar="guardar_reasignacion";
+        $this->funcionGuardarActualizar = "guardar_reasignacion";
 
         $this->mostrarBtnBuscarDni = "d-none";
 
@@ -953,7 +973,7 @@ class Activos extends Component
 
         // ===== DATOS FIRMA TOKEN =====
         $itoken = InformaticasBienesToken::findOrFail($this->token_id);
-        
+
         $this->token_codigo = $itoken->codigo;
         $this->equipo = $itoken->equipo;
         $this->modelo = $itoken->modelo;
@@ -1012,7 +1032,6 @@ class Activos extends Component
                     'created_user' => $usuario,
                     'updated_user' => $usuario,
                 ]);
-
             });
 
             // $this->resetExcept('searchPersonal');
@@ -1026,7 +1045,6 @@ class Activos extends Component
 
             // Evento para cerrar el modal
             $this->dispatch('cerrar-modal', id: 'nuevoEditarModal');
-
         } catch (\Throwable $e) {
 
             report($e);
@@ -1065,7 +1083,8 @@ class Activos extends Component
     // FUNCIONES AGREGAR
     // ============================================================================================================================
 
-    public function agregar_persona(Persona $ipersona){
+    public function agregar_persona(Persona $ipersona)
+    {
         // DATOS DE LA PERSONA
         $this->persona_id = $ipersona->id;
         $this->dni = $ipersona->dni;
@@ -1078,19 +1097,19 @@ class Activos extends Component
         $this->fotoactual = $ipersona->foto;
 
         // DATOS DEL PERSONAL
-        $ipersonal = Personale::where([['persona_dni',$this->dni],['activo',1],])->firstOrFail();
+        $ipersonal = Personale::where([['persona_dni', $this->dni], ['activo', 1],])->firstOrFail();
 
         $this->personal_id = $ipersonal->id;
 
         $this->codsedeorigen = $ipersonal->codsededestino;
-        $this->sedeorigen = $ipersonal->sededestino;   
+        $this->sedeorigen = $ipersonal->sededestino;
         $this->coddependenciaorigen = $ipersonal->coddependenciadestino;
         $this->dependenciaorigen = $ipersonal->dependenciadestino;
         $this->coddespachoorigen = $ipersonal->coddespachodestino;
         $this->despachoorigen = $ipersonal->despachodestino;
 
         $this->codsededestino = $ipersonal->codsededestino;
-        $this->sededestino = $ipersonal->sededestino;   
+        $this->sededestino = $ipersonal->sededestino;
         $this->coddependenciadestino = $ipersonal->coddependenciadestino;
         $this->dependenciadestino = $ipersonal->dependenciadestino;
         $this->coddespachodestino = $ipersonal->coddespachodestino;
@@ -1191,7 +1210,7 @@ class Activos extends Component
         $this->cargo = $icargo->nombre;
 
         // RETABLECER SERVICIO DETALLE
-        
+
         // RESTABLECER VARIABLES DE BUSQUEDA
         $this->reset([
             'searchpersonas',
@@ -1245,7 +1264,7 @@ class Activos extends Component
 
         $this->token_codigo = $ifirmatoken->token_codigo;
         $this->asignacion = $ifirmatoken->asignacion;
-        
+
         // Validar solo el PDF
         $this->validate([
             'pdf_acta' => 'required|file|mimes:pdf|max:5120'
@@ -1264,7 +1283,6 @@ class Activos extends Component
                     'ruta_documento' => $rutaDocumento,
                     'updated_user' => $usuario,
                 ]);
-
             });
 
             $this->reset('pdf_acta');
@@ -1275,7 +1293,6 @@ class Activos extends Component
                 mensaje: 'El PDF se cargó correctamente.',
                 tipo: 'success'
             );
-
         } catch (\Throwable $e) {
 
             report($e);
@@ -1368,7 +1385,7 @@ class Activos extends Component
         ]);
 
         return response()->streamDownload(
-            fn () => print($pdf->output()),
+            fn() => print($pdf->output()),
             'reporte-activos.pdf'
         );
     }
@@ -1436,5 +1453,5 @@ class Activos extends Component
         $this->modalPersonalCargoBuscar = false;
 
         $this->modalTokenBuscar = false;
-    } 
+    }
 }
