@@ -63,168 +63,180 @@ class Activos extends Component
 
 
     //VARIABLES PARA OCULTAR Y MOSTRAR TXT_OTROS
-    public $mostrarcontroles = "d-none",$mostrarcontrolgpli="d-none";
-    public $mostrarotrosp = "d-none", $mostrarotrosc = "d-none",$mostrarcargafoto = "d-none";
+    public $mostrarcontroles = "d-none", $mostrarcontrolgpli = "d-none";
+    public $mostrarotrosp = "d-none", $mostrarotrosc = "d-none", $mostrarcargafoto = "d-none";
 
     //VARIABLES PARA BLOQUEAR SECCIONES
-    public $seccionFoto, 
-            $seccionPersona, 
-            $seccionPersonal,
-            $seccionServicio ;
+    public $seccionFoto,
+        $seccionPersona,
+        $seccionPersonal,
+        $seccionServicio;
 
     // VARIABLES DE FUNCION GUARDAR O ACTUALIZAR
     public $funcionGuardarActualizar;
 
     // VARIABLES INPUTS DE BUSQUEDA
-    public $search, 
-            $searchi,
-            $searchhistorial, 
-            $searchpersonas, 
-            $searchsedes,
-            $searchdependencias,
-            $searchdespachos,
-            $searchcargos,
-            $searchservicios,
-            $searchincidenciasolicitud,
-            $searchbienes;
+    public $search,
+        $searchi,
+        $searchhistorial,
+        $searchpersonas,
+        $searchsedes,
+        $searchdependencias,
+        $searchdespachos,
+        $searchcargos,
+        $searchservicios,
+        $searchincidenciasolicitud,
+        $searchbienes;
 
-    public function updatingSearch(){
+    public function updatingSearch()
+    {
         $this->resetPage('atencionesPage');
     }
-    public function updatingSearchi(){
+    public function updatingSearchi()
+    {
         $this->resetPage('atencionesinactivosPage');
     }
-    public function updatingSearchhistorial(){
+    public function updatingSearchhistorial()
+    {
         $this->resetPage('atencioneshistorialPage');
     }
-    public function updatingSearchpersonas(){
+    public function updatingSearchpersonas()
+    {
         $this->resetPage('personasPage');
     }
-    public function updatingSearchsedes(){
+    public function updatingSearchsedes()
+    {
         $this->resetPage('sedesPage');
     }
-    public function updatingSearchdependencias(){
+    public function updatingSearchdependencias()
+    {
         $this->resetPage('dependenciasPage');
     }
-    public function updatingSearchdespachos(){
+    public function updatingSearchdespachos()
+    {
         $this->resetPage('despachosPage');
     }
-    public function updatingSearchcargos(){
+    public function updatingSearchcargos()
+    {
         $this->resetPage('cargosPage');
     }
-    public function updatingSearchpersonalatenciones(){
+    public function updatingSearchpersonalatenciones()
+    {
         $this->resetPage('personalatencionesPage');
     }
-    public function updatingSearchservicios(){
+    public function updatingSearchservicios()
+    {
         $this->resetPage('serviciosPage');
     }
-    public function updatingSearchincidenciasolicitud(){
+    public function updatingSearchincidenciasolicitud()
+    {
         $this->resetPage('incidenciasolicitudPage');
     }
-    public function updatingSearchbienes(){
+    public function updatingSearchbienes()
+    {
         $this->resetPage('bienesPage');
     }
 
-    public $filtro_atendido,$filtro_enviadolima,$filtro_atendidou;
+    public $filtro_atendido, $filtro_enviadolima, $filtro_atendidou;
 
     public $user_login;
 
     public $persona_id,
-            $dni,
-            $datos,
-            $appaterno,
-            $apmaterno,
-            $nombres,
-            $genero,
-            $estadocivil,
-            $fechanacimiento,
-            $celpersonal,
-            $correopersonal,
-            $foto,$fotoactual,$inputFileKey,
-            $activo,
-            $created_user,
-            $updated_user,
-            $created_at,
-            $updated_at;
+        $dni,
+        $datos,
+        $appaterno,
+        $apmaterno,
+        $nombres,
+        $genero,
+        $estadocivil,
+        $fechanacimiento,
+        $celpersonal,
+        $correopersonal,
+        $foto, $fotoactual, $inputFileKey,
+        $activo,
+        $created_user,
+        $updated_user,
+        $created_at,
+        $updated_at;
 
     public $personal_id,
-            $regimen,
-            $tipo_regimen,
-            $cargo,
-            $cargo_condicion,
+        $regimen,
+        $tipo_regimen,
+        $cargo,
+        $cargo_condicion,
 
-            $codsedeorigen,
-            $sedeorigen,
-            $coddependenciaorigen,
-            $dependenciaorigen,
-            $coddespachoorigen,
-            $despachoorigen,
+        $codsedeorigen,
+        $sedeorigen,
+        $coddependenciaorigen,
+        $dependenciaorigen,
+        $coddespachoorigen,
+        $despachoorigen,
 
-            $codsededestino,
-            $sededestino,
-            $coddependenciadestino,
-            $dependenciadestino,
-            $coddespachodestino,
-            $despachodestino,
-            
-            $celinstitucional,            
-            $correoinstitucional,
-            $tipo_documento;
+        $codsededestino,
+        $sededestino,
+        $coddependenciadestino,
+        $dependenciadestino,
+        $coddespachodestino,
+        $despachodestino,
+
+        $celinstitucional,
+        $correoinstitucional,
+        $tipo_documento;
 
     public $atencion_id,
-            $reportado_por,
-            $solicitud_incidencia,
-            $servicio_id,
-            $servicio,
-            $detalle_servicio_id,
-            $detalle_servicio,
-            $cea,
-            $sgf,
-            $glpi,
-            $enviado_lima = "NO",
-            $detalle_problema,
-            $captura_evidencia,
-            $ncopias,
-            $obs_usuario,
-            $obs_informatico,
-            $estado_bien = "OPERATIVO",
-            $atendido = "SI",
-            $atendido_por_id,
-            $atendido_por_dni,
-            $atendido_por_datos,
-            $tiempo_atencion = "NORMAL",
-            $respuesta,
-            $conformidad,
-            $ruta_evidencia,
-            $ruta_documento,
-            $informatico_dni,
-            $informatico,
-            $formato1,
-            $formato2,
-            $formato3,
-            $formato4,
-            $created_user_cargo;
+        $reportado_por,
+        $solicitud_incidencia,
+        $servicio_id,
+        $servicio,
+        $detalle_servicio_id,
+        $detalle_servicio,
+        $cea,
+        $sgf,
+        $glpi,
+        $enviado_lima = "NO",
+        $detalle_problema,
+        $captura_evidencia,
+        $ncopias,
+        $obs_usuario,
+        $obs_informatico,
+        $estado_bien = "OPERATIVO",
+        $atendido = "SI",
+        $atendido_por_id,
+        $atendido_por_dni,
+        $atendido_por_datos,
+        $tiempo_atencion = "NORMAL",
+        $respuesta,
+        $conformidad,
+        $ruta_evidencia,
+        $ruta_documento,
+        $informatico_dni,
+        $informatico,
+        $formato1,
+        $formato2,
+        $formato3,
+        $formato4,
+        $created_user_cargo;
 
-    Public $bien_id,
-            $cod,
-            $cod_patrimonial,
-            $bien,
-            $marca,
-            $modelo,
-            $serie,
-            $medida,
-            $medidas,
-            $color,
-            $estado,
-            $clase,
-            $familia,
-            $bien_ip_anterior,
-            $bien_ip,
-            $datos_bien;
+    public $bien_id,
+        $cod,
+        $cod_patrimonial,
+        $bien,
+        $marca,
+        $modelo,
+        $serie,
+        $medida,
+        $medidas,
+        $color,
+        $estado,
+        $clase,
+        $familia,
+        $bien_ip_anterior,
+        $bien_ip,
+        $datos_bien;
 
     public $pdf_acta;
 
-    public $bandera_documento="EVIDENCIA";
+    public $bandera_documento = "EVIDENCIA";
 
     public function updatedEnviadoLima($value)
     {
@@ -234,7 +246,7 @@ class Activos extends Component
         } else {
             $this->atendido = "SI";
             $this->mostrarcontrolgpli = "d-none";
-        }       
+        }
     }
 
     public function updatedInformatico($value)
@@ -251,12 +263,12 @@ class Activos extends Component
     }
 
     public $filtro_anio,
-            $filtro_mes,
-            $filtroinformatico,
-            $filtro_sede,
-            $filtro_dependencia,
-            $filtro_servicio,
-            $filtro_incidencia;
+        $filtro_mes,
+        $filtroinformatico,
+        $filtro_sede,
+        $filtro_dependencia,
+        $filtro_servicio,
+        $filtro_incidencia;
 
     public function mount()
     {
@@ -264,7 +276,7 @@ class Activos extends Component
         $this->filtro_mes = date('n'); // 🔥 mes actual sin cero (1-12)
     }
 
-    
+
     public function filtrarTotal($value = null)
     {
         $this->resetFiltros();
@@ -298,7 +310,7 @@ class Activos extends Component
     {
         $this->search = null;
         $this->filtro_atendido = null;
-        $this->filtro_enviadolima = null; 
+        $this->filtro_enviadolima = null;
         $this->filtro_atendidou = null;
         $this->filtroinformatico = null;
 
@@ -319,7 +331,10 @@ class Activos extends Component
             )
             ->where('personales_atenciones.activo', 1)
             ->orderBy('personales_atenciones.id', 'desc')
-            ->paginate(30,['*'],'atencionesPage'
+            ->paginate(
+                30,
+                ['*'],
+                'atencionesPage'
             );
 
         $lista_inactivos = $this->queryConFiltros()
@@ -329,10 +344,13 @@ class Activos extends Component
             )
             ->where('personales_atenciones.activo', 0)
             ->orderBy('personales_atenciones.id', 'desc')
-            ->paginate(10,['*'],'atencionesinactivosPage'
+            ->paginate(
+                10,
+                ['*'],
+                'atencionesinactivosPage'
             );
 
-        $lista_historial= $this->queryConFiltros()
+        $lista_historial = $this->queryConFiltros()
 
             ->select(
                 'personales_atenciones.*'
@@ -344,7 +362,7 @@ class Activos extends Component
                 'atencioneshistorialPage'
             );
 
-        $estadisticas = PersonalesAtencione::select('atendido_por_dni','created_user_cargo','created_user')
+        $estadisticas = PersonalesAtencione::select('atendido_por_dni', 'created_user_cargo', 'created_user')
             ->selectRaw("COUNT(*) as total")
             ->selectRaw("SUM(CASE WHEN atendido = 'SI' THEN 1 ELSE 0 END) as atendidos")
             ->selectRaw("SUM(CASE WHEN atendido = 'NO' THEN 1 ELSE 0 END) as no_atendidos")
@@ -360,7 +378,7 @@ class Activos extends Component
                 $q->whereMonth('created_at', $this->filtro_mes);
             })
             ->orderBy('created_user')
-            ->groupBy('atendido_por_dni','created_user_cargo','created_user')
+            ->groupBy('atendido_por_dni', 'created_user_cargo', 'created_user')
             ->get();
 
         $estadisticas2 = PersonalesAtencione::where('activo', '1')
@@ -398,7 +416,7 @@ class Activos extends Component
             })
             ->first();
 
-        $lista_personas = Persona::join('personales','personas.id','=','personales.persona_id')
+        $lista_personas = Persona::join('personales', 'personas.id', '=', 'personales.persona_id')
             ->select(
                 'personas.*',
                 'personales.persona_id',
@@ -417,100 +435,116 @@ class Activos extends Component
                 'personales.tipo_documento'
             )
             // ->where('personales.tipo_documento','CONTRATO')
-            ->whereIn('personales.activo', ['1','2'])
-            ->whereIn('personas.activo',['1','2'])
+            ->whereIn('personales.activo', ['1', '2'])
+            ->whereIn('personas.activo', ['1', '2'])
             ->when($this->searchpersonas !== '', function ($query) {
                 $query->where(function ($q) {
                     $q->where('personas.dni', 'like', '%' . $this->searchpersonas . '%')
-                    ->orWhere('personas.datos', 'like', '%' . $this->searchpersonas . '%');
+                        ->orWhere('personas.datos', 'like', '%' . $this->searchpersonas . '%');
                 });
             })
             ->orderBy('personas.datos')
-            ->paginate(10,['*'],'personasPage');
+            ->paginate(10, ['*'], 'personasPage');
 
-        $lista_sedes = Personales_sede::select('id','nombre','nombred')
-            ->where('activo','1')
-            ->where('nombre','like','%' . $this->searchsedes . '%')
+        $lista_sedes = Personales_sede::select('id', 'nombre', 'nombred')
+            ->where('activo', '1')
+            ->where('nombre', 'like', '%' . $this->searchsedes . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(15,['*'], 'sedesPage');
-            
-        $lista_dependencias = Personales_dependencia::select('id','nombre')
-            ->where('activo','1')
-            ->where('sede_id',$this->codsededestino)
-            ->where('nombre','like','%' . $this->searchdependencias . '%')
+            ->paginate(15, ['*'], 'sedesPage');
+
+        $lista_dependencias = Personales_dependencia::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('sede_id', $this->codsededestino)
+            ->where('nombre', 'like', '%' . $this->searchdependencias . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(10,['*'], 'dependenciasPage');
+            ->paginate(10, ['*'], 'dependenciasPage');
 
-        $lista_despachos = Personales_despacho::select('id','nombre')
-            ->where('activo','1')
-            ->where('nombre','like','%' . $this->searchdespachos . '%')
+        $lista_despachos = Personales_despacho::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('nombre', 'like', '%' . $this->searchdespachos . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(10,['*'], 'despachosPage');
+            ->paginate(10, ['*'], 'despachosPage');
 
-        $lista_cargos = Personales_cargo::select('id','nombre')
-            ->where('activo','1')
-            ->where('nombre','like','%' . $this->searchcargos . '%')
+        $lista_cargos = Personales_cargo::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('nombre', 'like', '%' . $this->searchcargos . '%')
             ->distinct()
             ->orderBy('nombre')
-            ->paginate(10,['*'], 'cargosPage');
+            ->paginate(10, ['*'], 'cargosPage');
 
-        $lista_servicios = PersonalesAtencionesServicio::select('id','tipo','servicio')
-            ->where('activo','1')
-            ->where('servicio','like','%' . $this->searchservicios . '%')
+        $lista_servicios = PersonalesAtencionesServicio::select('id', 'tipo', 'servicio')
+            ->where('activo', '1')
+            ->where('servicio', 'like', '%' . $this->searchservicios . '%')
             ->orderBy('servicio')
-            ->paginate(20,['*'],'serviciosPage');
+            ->paginate(20, ['*'], 'serviciosPage');
 
-        $lista_incidencias_solicitudes = PersonalesAtencionesIncidenciasSolicitudes::select('id','servicio','incidencia_solicitud')
-            ->where('activo','1')
-            ->where('servicio_id',$this->servicio_id)
-            ->where('incidencia_solicitud','like','%' . $this->searchincidenciasolicitud . '%')
+        $lista_incidencias_solicitudes = PersonalesAtencionesIncidenciasSolicitudes::select('id', 'servicio', 'incidencia_solicitud')
+            ->where('activo', '1')
+            ->where('servicio_id', $this->servicio_id)
+            ->where('incidencia_solicitud', 'like', '%' . $this->searchincidenciasolicitud . '%')
             ->orderBy('incidencia_solicitud')
-            ->paginate(20,['*'],'incidenciasolicitudPage');
+            ->paginate(20, ['*'], 'incidenciasolicitudPage');
 
-        $lista_bienes = PatrimoniosBiene::where('activo','1')
-            ->where('codigo_patrimonial','like','%' . $this->searchbienes . '%')
+        $lista_bienes = PatrimoniosBiene::where('activo', '1')
+            ->where('codigo_patrimonial', 'like', '%' . $this->searchbienes . '%')
             ->distinct()
             ->orderBy('descripcion')
-            ->paginate(10,['*'],'bienesPage');
+            ->paginate(10, ['*'], 'bienesPage');
 
-        $lista_informaticos = User::select('dni','datos','cargo')
-            ->where('activo','1')
-            ->where('cargo','INFORMATICO')
+        $lista_informaticos = User::select('dni', 'datos', 'cargo')
+            ->where('activo', '1')
+            ->where('cargo', 'INFORMATICO')
             ->orderBy('datos')
             ->get();
 
-        $lista_sedes_filtro = Personales_sede::select('id','nombre','nombred')
-            ->where('activo','1')
-            ->orderBy('nombre')
-            ->get();
-            
-        $lista_dependencias_filtro = Personales_dependencia::select('id','nombre')
-            ->where('activo','1')
-            ->where('sede','=',$this->filtro_sede)
+        $lista_sedes_filtro = Personales_sede::select('id', 'nombre', 'nombred')
+            ->where('activo', '1')
             ->orderBy('nombre')
             ->get();
 
-        $lista_servicios_filtro = PersonalesAtencionesServicio::select('id','tipo','servicio')
-            ->where('activo','1')
+        $lista_dependencias_filtro = Personales_dependencia::select('id', 'nombre')
+            ->where('activo', '1')
+            ->where('sede', '=', $this->filtro_sede)
+            ->orderBy('nombre')
+            ->get();
+
+        $lista_servicios_filtro = PersonalesAtencionesServicio::select('id', 'tipo', 'servicio')
+            ->where('activo', '1')
             ->orderBy('servicio')
             ->get();
 
-        $lista_incidencias_solicitudes_filtro = PersonalesAtencionesIncidenciasSolicitudes::select('id','servicio','incidencia_solicitud')
-            ->where('activo','1')
-            ->where('servicio',$this->filtro_servicio)
+        $lista_incidencias_solicitudes_filtro = PersonalesAtencionesIncidenciasSolicitudes::select('id', 'servicio', 'incidencia_solicitud')
+            ->where('activo', '1')
+            ->where('servicio', $this->filtro_servicio)
             ->orderBy('incidencia_solicitud')
             ->get();
 
-        return view('livewire.intranet.atenciones.activos',
-                compact('lista_activos','lista_inactivos','estadisticas','estadisticas2','lista_historial',
-                            'lista_personas','lista_sedes','lista_dependencias','lista_despachos','lista_cargos',
-                            'lista_servicios','lista_incidencias_solicitudes','lista_bienes',
-                            'lista_informaticos',
-                            'lista_sedes_filtro','lista_dependencias_filtro',
-                            'lista_servicios_filtro','lista_incidencias_solicitudes_filtro'));
+        return view(
+            'livewire.intranet.atenciones.activos',
+            compact(
+                'lista_activos',
+                'lista_inactivos',
+                'estadisticas',
+                'estadisticas2',
+                'lista_historial',
+                'lista_personas',
+                'lista_sedes',
+                'lista_dependencias',
+                'lista_despachos',
+                'lista_cargos',
+                'lista_servicios',
+                'lista_incidencias_solicitudes',
+                'lista_bienes',
+                'lista_informaticos',
+                'lista_sedes_filtro',
+                'lista_dependencias_filtro',
+                'lista_servicios_filtro',
+                'lista_incidencias_solicitudes_filtro'
+            )
+        );
     }
 
     private function queryConFiltros()
@@ -525,10 +559,8 @@ class Activos extends Component
                 $query->where(function ($q) use ($search) {
 
                     $q->where('personales_atenciones.dni', 'like', '%' . $search . '%')
-                    ->orWhere('personales_atenciones.datos', 'like', '%' . $search . '%');
-
+                        ->orWhere('personales_atenciones.datos', 'like', '%' . $search . '%');
                 });
-
             })
             // FILTRO ATENDIDO
             ->when($this->filtro_atendido, function ($q) {
@@ -537,7 +569,6 @@ class Activos extends Component
                     'personales_atenciones.atendido',
                     $this->filtro_atendido
                 );
-
             })
             // FILTRO ENVIADO LIMA
             ->when($this->filtro_enviadolima, function ($q) {
@@ -546,7 +577,6 @@ class Activos extends Component
                     'personales_atenciones.enviado_lima',
                     $this->filtro_enviadolima
                 );
-
             })
             // FILTRO ATENDIDO USUARIO
             ->when($this->filtro_atendidou, function ($q) {
@@ -555,7 +585,6 @@ class Activos extends Component
                     'personales_atenciones.atendido',
                     $this->filtro_atendidou
                 );
-
             })
             // FILTRO INFORMÁTICO
             ->when($this->filtroinformatico, function ($q) {
@@ -564,7 +593,6 @@ class Activos extends Component
                     'personales_atenciones.updated_user',
                     trim($this->filtroinformatico)
                 );
-
             })
             // FILTRO AÑO
             ->when($this->filtro_anio, function ($q) {
@@ -573,7 +601,6 @@ class Activos extends Component
                     'personales_atenciones.created_at',
                     $this->filtro_anio
                 );
-
             })
             // FILTRO MES
             ->when($this->filtro_mes, function ($q) {
@@ -582,7 +609,6 @@ class Activos extends Component
                     'personales_atenciones.created_at',
                     $this->filtro_mes
                 );
-
             })
             // FILTRO SEDE
             ->when($this->filtro_sede, function ($q) {
@@ -591,7 +617,6 @@ class Activos extends Component
                     'sededestino',
                     $this->filtro_sede
                 );
-
             })
             // FILTRO DEPENDENCIA
             ->when($this->filtro_dependencia, function ($q) {
@@ -600,7 +625,6 @@ class Activos extends Component
                     'dependenciadestino',
                     $this->filtro_dependencia
                 );
-
             })
             // FILTRO SERVICIO
             ->when($this->filtro_servicio, function ($q) {
@@ -609,7 +633,6 @@ class Activos extends Component
                     'servicio',
                     $this->filtro_servicio
                 );
-
             })
             // FILTRO SERVICIO
             ->when($this->filtro_incidencia, function ($q) {
@@ -618,13 +641,13 @@ class Activos extends Component
                     'detalle_servicio',
                     $this->filtro_incidencia
                 );
-
             })
             // ORDEN
             ->orderByDesc('personales_atenciones.created_at');
     }
 
-    protected function rules(){
+    protected function rules()
+    {
         return [
             'dni' => 'required',
             'servicio' => 'required',
@@ -650,7 +673,7 @@ class Activos extends Component
         $this->fotoactual = null;
         $this->inputFileKey = rand();
 
-        $this->funcionGuardarActualizar="guardar";
+        $this->funcionGuardarActualizar = "guardar";
 
         // $this->mostrarBtnBuscarDni = "d-none";
         $this->mostrarcontroles = "d-none";
@@ -679,7 +702,7 @@ class Activos extends Component
     public function guardar()
     {
         $this->validate();
-        
+
         try {
             $registro = null;
 
@@ -688,7 +711,7 @@ class Activos extends Component
 
             // Validar únicamente si hay una IP escrita
             if (!empty($ip) && in_array((int) $this->servicio_id, [9, 11], true)) {
-                
+
                 // Si estás editando, ignoramos el ID del bien actual para que no choque consigo mismo
                 $existeIp = PatrimoniosBiene::where('ip', $ip)
                     ->when($this->bien_id, function ($query) {
@@ -730,7 +753,7 @@ class Activos extends Component
                     'dni' => $this->dni,
                     'appaterno' => $this->appaterno,
                     'apmaterno' => $this->apmaterno,
-                    'nombres' => $this->nombres,                   
+                    'nombres' => $this->nombres,
                     'datos' => $this->datos,
                     'celpersonal' => $this->celpersonal,
                     'celinstitucional' => $this->celinstitucional,
@@ -821,9 +844,7 @@ class Activos extends Component
                             'updated_user' => $usuario_datos,
                         ]);
                     }
-
                 }
-
             });
 
             // ID GENERADO
@@ -846,7 +867,6 @@ class Activos extends Component
 
                 $mensaje = 'Se guardó y se envió el correo correctamente.';
                 $tipo = 'success';
-
             } catch (\Throwable $mailError) {
 
                 // NO ROMPPE EL FLUJO SI FALLA EL CORREO
@@ -870,8 +890,7 @@ class Activos extends Component
             // ALERTA DE GUARDADO
             // $this->dispatch('cerrar-modal', id: 'nuevoEditarModal');
 
-        } 
-        catch (\Throwable $e) {
+        } catch (\Throwable $e) {
 
             dd($e); // 🔥 Déjalo mientras pruebas
 
@@ -921,14 +940,14 @@ class Activos extends Component
 
         $this->codsedeorigen = $ipersonalatencion->codsededestino;
         $this->sedeorigen = $ipersonalatencion->sededestino;
-        $this->coddependenciaorigen= $ipersonalatencion->coddependenciadestino;
+        $this->coddependenciaorigen = $ipersonalatencion->coddependenciadestino;
         $this->dependenciaorigen = $ipersonalatencion->dependenciadestino;
         $this->coddespachoorigen = $ipersonalatencion->coddespachodestino;
         $this->despachoorigen = $ipersonalatencion->despachodestino;
 
         $this->codsededestino = $ipersonalatencion->codsededestino;
         $this->sededestino = $ipersonalatencion->sededestino;
-        $this->coddependenciadestino= $ipersonalatencion->coddependenciadestino;
+        $this->coddependenciadestino = $ipersonalatencion->coddependenciadestino;
         $this->dependenciadestino = $ipersonalatencion->dependenciadestino;
         $this->coddespachodestino = $ipersonalatencion->coddespachodestino;
         $this->despachodestino = $ipersonalatencion->despachodestino;
@@ -975,8 +994,7 @@ class Activos extends Component
         $this->updated_user = $ipersonalatencion->updated_user;
 
 
-        if (in_array($this->servicio_id, [9, 11, 19]) || in_array($this->servicio, ["EQUIPO DE COMPUTO", "IMPRESORA-MULTIFUNCIONAL", "SERVIDORES"]))
-        {
+        if (in_array($this->servicio_id, [9, 11, 19]) || in_array($this->servicio, ["EQUIPO DE COMPUTO", "IMPRESORA-MULTIFUNCIONAL", "SERVIDORES"])) {
             $this->mostrarcontroles = "";
         } else {
             $this->mostrarcontroles = "d-none";
@@ -984,10 +1002,10 @@ class Activos extends Component
 
         // ABRIR MODAL NUEVO - EDITAR
         $this->modalNuevoEditarAbrir = true;
-        
     }
 
-    public function actualizar(){
+    public function actualizar()
+    {
 
         $this->validate();
 
@@ -996,9 +1014,9 @@ class Activos extends Component
             if ($this->bien_ip != $this->bien_ip_anterior) {
 
                 $existe = InformaticasIp::where('ip', $this->bien_ip)
-                ->where('activo', '1')
-                ->where('estado', '1')
-                ->exists();
+                    ->where('activo', '1')
+                    ->where('estado', '1')
+                    ->exists();
 
                 if ($existe) {
 
@@ -1021,7 +1039,7 @@ class Activos extends Component
                 $usuario_cargo = auth()->user()->cargo;
 
                 //RETABLECER LOS VALORES DE LOS CAMPOS DE LA TABLA PATRIMONIO E IP
-                
+
                 if ($this->bien_ip != $this->bien_ip_anterior) {
 
                     $ibien = PatrimoniosBiene::where('id', $this->bien_id)
@@ -1048,17 +1066,16 @@ class Activos extends Component
                             'updated_user' => $usuario_datos,
                         ]);
                     }
-
                 }
 
                 $ipersonalatencion = PersonalesAtencione::findOrFail($this->atencion_id);
-        
+
 
                 // FUNCIÓN PARA CARGAR DOCUMENTO
                 $ruta_evidencia = $this->pdf_acta
                     ? $this->guardar_acta()
                     : $ipersonalatencion->ruta_evidencia;
-                
+
 
                 // OBTENEMOS LOS DATOS DEL INFORMATICO SELECCIONADO PARA FIRMAR EL ACTA
                 $iinformatico = User::select('datos')
@@ -1071,7 +1088,7 @@ class Activos extends Component
                     'dni' => $this->dni,
                     'appaterno' => $this->appaterno,
                     'apmaterno' => $this->apmaterno,
-                    'nombres' => $this->nombres,                   
+                    'nombres' => $this->nombres,
                     'datos' => $this->datos,
                     'celpersonal' => $this->celpersonal,
                     'celinstitucional' => $this->celinstitucional,
@@ -1163,16 +1180,14 @@ class Activos extends Component
                             'updated_user' => $usuario_datos,
                         ]);
                     }
-
                 }
-
             });
 
             // CERRAR MODAL NUEVO - EDITAR
             $this->modalNuevoEditarAbrir = false;
             $this->modalPDFCargar = false;
             $this->modalPDFEvidenciaCargar = false;
-            
+
             // ALERTA DE ACTUALIZACIÓN
             $this->dispatch(
                 'alerta-actualizado',
@@ -1183,17 +1198,17 @@ class Activos extends Component
 
             // $this->dispatch('cerrar-modal', id: 'nuevoEditarModal');
 
-        // } catch (\Throwable $e) {
+            // } catch (\Throwable $e) {
 
-        //     report($e);
+            //     report($e);
 
-        //     $this->dispatch(
-        //         'alerta-actualizado',
-        //         titulo: 'Error',
-        //         mensaje: 'Ocurrió un error al actualizar.',
-        //         tipo: 'error'
-        //     );
-        // };
+            //     $this->dispatch(
+            //         'alerta-actualizado',
+            //         titulo: 'Error',
+            //         mensaje: 'Ocurrió un error al actualizar.',
+            //         tipo: 'error'
+            //     );
+            // };
 
         } catch (\Throwable $e) {
 
@@ -1245,14 +1260,14 @@ class Activos extends Component
 
         $this->codsedeorigen = $ipersonalatencion->codsededestino;
         $this->sedeorigen = $ipersonalatencion->sededestino;
-        $this->coddependenciaorigen= $ipersonalatencion->coddependenciadestino;
+        $this->coddependenciaorigen = $ipersonalatencion->coddependenciadestino;
         $this->dependenciaorigen = $ipersonalatencion->dependenciadestino;
         $this->coddespachoorigen = $ipersonalatencion->coddespachodestino;
         $this->despachoorigen = $ipersonalatencion->despachodestino;
 
         $this->codsededestino = $ipersonalatencion->codsededestino;
         $this->sededestino = $ipersonalatencion->sededestino;
-        $this->coddependenciadestino= $ipersonalatencion->coddependenciadestino;
+        $this->coddependenciadestino = $ipersonalatencion->coddependenciadestino;
         $this->dependenciadestino = $ipersonalatencion->dependenciadestino;
         $this->coddespachodestino = $ipersonalatencion->coddespachodestino;
         $this->despachodestino = $ipersonalatencion->despachodestino;
@@ -1299,8 +1314,7 @@ class Activos extends Component
         $this->updated_user = $ipersonalatencion->updated_user;
 
 
-        if (in_array($this->servicio_id, [9, 11, 19]) || in_array($this->servicio, ["EQUIPO DE COMPUTO", "IMPRESORA-MULTIFUNCIONAL", "SERVIDORES"]))
-        {
+        if (in_array($this->servicio_id, [9, 11, 19]) || in_array($this->servicio, ["EQUIPO DE COMPUTO", "IMPRESORA-MULTIFUNCIONAL", "SERVIDORES"])) {
             $this->mostrarcontroles = "";
         } else {
             $this->mostrarcontroles = "d-none";
@@ -1308,7 +1322,6 @@ class Activos extends Component
 
         // ABRIR MODAL NUEVO - EDITAR
         $this->modalNuevoEditarAbrir = true;
-        
     }
 
     public function cerrar()
@@ -1318,11 +1331,11 @@ class Activos extends Component
         $this->modalPDFEvidenciaCargar = false;
 
         $this->dispatch(
-                'alerta-cancelar',
-                titulo: 'Cancelar',
-                mensaje: 'Se canceló la operación.',
-                tipo: 'error'
-            );
+            'alerta-cancelar',
+            titulo: 'Cancelar',
+            mensaje: 'Se canceló la operación.',
+            tipo: 'error'
+        );
     }
 
     // ============================================================================================================================
@@ -1398,13 +1411,14 @@ class Activos extends Component
         $this->modalInformaticaServicioBuscar = false;
         $this->modalInformaticaServicioDetalleBuscar = false;
         $this->modalPatrimonioBienesBuscar = false;
-    } 
+    }
 
     // ============================================================================================================================
     // FUNCIONES AGREGAR
     // ============================================================================================================================
 
-    public function agregar_persona(Persona $ipersona){
+    public function agregar_persona(Persona $ipersona)
+    {
         // DATOS DE LA PERSONA
         $this->persona_id = $ipersona->id;
         $this->dni = $ipersona->dni;
@@ -1424,14 +1438,14 @@ class Activos extends Component
         $this->personal_id = $ipersonal->id;
 
         $this->codsedeorigen = $ipersonal->codsededestino;
-        $this->sedeorigen = $ipersonal->sededestino;   
+        $this->sedeorigen = $ipersonal->sededestino;
         $this->coddependenciaorigen = $ipersonal->coddependenciadestino;
         $this->dependenciaorigen = $ipersonal->dependenciadestino;
         $this->coddespachoorigen = $ipersonal->coddespachodestino;
         $this->despachoorigen = $ipersonal->despachodestino;
 
         $this->codsededestino = $ipersonal->codsededestino;
-        $this->sededestino = $ipersonal->sededestino;   
+        $this->sededestino = $ipersonal->sededestino;
         $this->coddependenciadestino = $ipersonal->coddependenciadestino;
         $this->dependenciadestino = $ipersonal->dependenciadestino;
         $this->coddespachodestino = $ipersonal->coddespachodestino;
@@ -1544,7 +1558,7 @@ class Activos extends Component
         $this->cargo = $icargo->nombre;
 
         // RETABLECER SERVICIO DETALLE
-        
+
         // RESTABLECER VARIABLES DE BUSQUEDA
         $this->reset([
             'searchpersonas',
@@ -1589,7 +1603,7 @@ class Activos extends Component
             'obs_informatico',
             'informatico_dni',
         ]);
-        
+
         // RESTABLECER VARIABLES DE BUSQUEDA
         $this->reset([
             'searchpersonas',
@@ -1604,7 +1618,6 @@ class Activos extends Component
 
         // CERRAR MODAL
         $this->modalInformaticaServicioBuscar = false;
-
     }
 
     public function agregar_incidencia_solicitud(PersonalesAtencionesIncidenciasSolicitudes $iincidenciasolicitud)
@@ -1613,7 +1626,7 @@ class Activos extends Component
         $this->solicitud_incidencia = $iincidenciasolicitud->tipo_desc;
         $this->detalle_servicio = $iincidenciasolicitud->incidencia_solicitud;
         $this->respuesta = $iincidenciasolicitud->respuesta;
-        
+
         // 🔴 LIMPIAR SIEMPRE
         $this->formato1 = null;
         $this->formato2 = null;
@@ -1705,13 +1718,13 @@ class Activos extends Component
             'color' => $ibien->color,
             'estado' => $ibien->estado,
             'bien_ip' => $ibien->ip,
-            'datos_bien' => $ibien->descripcion ." | ". $ibien->marca ." | " . $ibien->modelo ." | " . $ibien->nro_serie ." | " . $ibien->medidas ." | " .$ibien->color ." | " . $ibien->estado,
+            'datos_bien' => $ibien->descripcion . " | " . $ibien->marca . " | " . $ibien->modelo . " | " . $ibien->nro_serie . " | " . $ibien->medidas . " | " . $ibien->color . " | " . $ibien->estado,
         ]);
 
         $dni = $ibien->usuario_dni;
 
         // DATOS DE LA PERSONA
-        if ($persona = Persona::where('activo',1)->where('dni',$dni)->first()) {
+        if ($persona = Persona::where('activo', 1)->where('dni', $dni)->first()) {
 
             $this->fill([
                 'persona_id' => $persona->id,
@@ -1728,7 +1741,7 @@ class Activos extends Component
         }
 
         // DATOS DEL PERSONAL
-        if ($personal = Personale::where('activo',1)->where('persona_dni',$dni)->first()) {
+        if ($personal = Personale::where('activo', 1)->where('persona_dni', $dni)->first()) {
 
             $this->fill([
                 'personal_id' => $personal->id,
@@ -1781,8 +1794,8 @@ class Activos extends Component
         $this->atencion_id = $atencion_id;
 
         $this->pdf_acta = null; // 🔥 CLAVE
-        
-        
+
+
         // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR ACTA PDF
         $this->bandera_documento = "ACTA";
 
@@ -1797,7 +1810,7 @@ class Activos extends Component
 
         $this->dni = $iatencion->dni;
         // $this->cod_patrimonial = $isoporte->bien_cod_patrimonial;
-        
+
         // Validar solo el PDF
         $this->validate([
             'pdf_acta' => 'required|file|mimes:pdf|max:5120'
@@ -1816,7 +1829,6 @@ class Activos extends Component
                     'ruta_documento' => $rutaDocumento,
                     'updated_user' => $usuario,
                 ]);
-
             });
 
             $this->reset('pdf_acta');
@@ -1830,9 +1842,7 @@ class Activos extends Component
                 mensaje: 'El PDF se cargó correctamente.',
                 tipo: 'success'
             );
-
-        }
-        catch (\Throwable $e) {
+        } catch (\Throwable $e) {
 
             report($e);
 
@@ -1852,8 +1862,8 @@ class Activos extends Component
         $this->atencion_id = $atencion_id;
 
         $this->pdf_acta = null; // 🔥 CLAVE
-        
-        
+
+
         // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR ACTA PDF
         $this->bandera_documento = "EVIDENCIA";
 
@@ -1868,7 +1878,7 @@ class Activos extends Component
 
         $this->dni = $iatencion->dni;
         // $this->cod_patrimonial = $isoporte->bien_cod_patrimonial;
-        
+
         // Validar solo el PDF
         $this->validate([
             'pdf_acta' => 'required|file|mimes:pdf|max:5120'
@@ -1887,7 +1897,6 @@ class Activos extends Component
                     'ruta_evidencia' => $rutaEvidencia,
                     'updated_user' => $usuario,
                 ]);
-
             });
 
             $this->reset('pdf_acta');
@@ -1902,9 +1911,7 @@ class Activos extends Component
                 mensaje: 'El PDF se cargó correctamente.',
                 tipo: 'success'
             );
-
-        }
-        catch (\Throwable $e) {
+        } catch (\Throwable $e) {
 
             report($e);
 
@@ -2037,7 +2044,6 @@ class Activos extends Component
                 }
                 $adjuntos[] = $file;
             }
-
         } elseif ($this->detalle_servicio === "REQUISITOS") {
 
             $file = public_path('formatos/carta_de_riesgo.docx');
@@ -2114,8 +2120,8 @@ class Activos extends Component
         return Excel::download(
             new TicketsfiltrosExport(
                 $this->search,
-                $this->filtro_atendido, 
-                $this->filtro_enviadolima, 
+                $this->filtro_atendido,
+                $this->filtro_enviadolima,
                 $this->filtro_atendidou,
 
                 $this->filtro_anio,
@@ -2130,66 +2136,106 @@ class Activos extends Component
         );
     }
 
-    
+
     // ============================================================================================================================
     // DESCARGAR TODOS LOS PDF EN UN ZIP
     // ============================================================================================================================
 
     public function descargarPdfsMasivo()
     {
-        set_time_limit(300);
-        ini_set('memory_limit', '512M');
+        set_time_limit(600);
+        ini_set('memory_limit', '1024M');
 
-        // 1. Filtramos desde la BD descartando nulos, cadenas vacías y 'null' como string
-        $registros = $this->queryConFiltros()
+        // Ajusta 'created_at' si tu tabla usa otra columna de fecha (ej. 'fecha_atencion')
+        $columnaFecha = 'personales_atenciones.created_at';
+
+        $baseQuery = PersonalesAtencione::query()
             ->where('personales_atenciones.activo', 1)
-            ->whereNotNull('ruta_documento')
-            ->whereNotIn('ruta_documento', ['', 'null', 'NULL'])
-            ->get();
+            ->whereYear($columnaFecha, 2026)
+            ->where('personales_atenciones.servicio', 'EQUIPO DE COMPUTO')
+            ->where('personales_atenciones.detalle_servicio', 'MANTENIMIENTO')
+            ->whereNotNull('personales_atenciones.ruta_documento')
+            ->whereNotIn('personales_atenciones.ruta_documento', ['', 'null', 'NULL']);
 
-        if ($registros->isEmpty()) {
+        if (!(clone $baseQuery)->exists()) {
             $this->dispatch(
                 'alerta-actualizado',
                 titulo: 'Sin archivos',
-                mensaje: 'No se encontraron registros activos con PDF adjunto para los filtros seleccionados.',
+                mensaje: 'No se encontraron registros activos del 2026 de EQUIPO DE COMPUTO - MANTENIMIENTO con PDF adjunto.',
                 tipo: 'warning'
             );
             return;
         }
 
-        $nombreZip = 'atenciones_pdf_' . now()->format('Ymd_His') . '.zip';
-        $rutaZipTemporal = storage_path('app/public/' . $nombreZip);
+        $directorioTemp = storage_path('app/temp_zips');
+        if (!is_dir($directorioTemp)) {
+            mkdir($directorioTemp, 0755, true);
+        }
 
-        $zip = new ZipArchive();
+        $nombreZip = 'atenciones_2026_pdf_' . now()->format('Ymd_His') . '.zip';
+        $rutaZipTemporal = $directorioTemp . DIRECTORY_SEPARATOR . $nombreZip;
 
-        if ($zip->open($rutaZipTemporal, ZipArchive::CREATE | ZipArchive::OVERWRITE) === true) {
+        $zip = new \ZipArchive();
 
+        if ($zip->open($rutaZipTemporal, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === true) {
             $archivosAgregados = 0;
 
-            foreach ($registros as $item) {
-                
-                // 2. Validación preventiva antes de consultar el sistema de archivos
-                if (empty($item->ruta_documento) || is_null($item->ruta_documento)) {
-                    continue; // Salta al siguiente registro en caso de valor nulo o vacío
+            $baseQuery->orderBy('personales_atenciones.id')->chunkById(25, function ($lote) use ($zip, &$archivosAgregados) {
+                foreach ($lote as $item) {
+                    $rutaRaw = trim((string) $item->ruta_documento);
+                    if ($rutaRaw === '' || strtolower($rutaRaw) === 'null') {
+                        continue;
+                    }
+
+                    $rutaRelativa = ltrim(
+                        preg_replace('#^(storage/|public/)#', '', str_replace('\\', '/', $rutaRaw)),
+                        '/'
+                    );
+
+                    if (\Illuminate\Support\Facades\Storage::disk('public')->exists($rutaRelativa)) {
+                        $rutaFisica = \Illuminate\Support\Facades\Storage::disk('public')->path($rutaRelativa);
+
+                        if (!is_file($rutaFisica) || !is_readable($rutaFisica)) {
+                            continue;
+                        }
+
+                        $dniLimpio = preg_replace('/[^A-Za-z0-9_-]/', '', (string) $item->dni);
+                        $nombreEnZip = "Atencion_2026_{$item->id}_{$dniLimpio}_" . ($archivosAgregados + 1) . ".pdf";
+
+                        if ($zip->addFile($rutaFisica, $nombreEnZip)) {
+                            // Evita recomprimir PDFs ya comprimidos y reduce uso de memoria en cierre
+                            $zip->setCompressionName($nombreEnZip, \ZipArchive::CM_STORE);
+                            $archivosAgregados++;
+                        }
+                    }
                 }
 
-                // 3. Comprobamos la existencia real del PDF en el disco
-                if (Storage::disk('public')->exists($item->ruta_documento)) {
-                    
-                    // Lectura segura en modo solo lectura
-                    $contenidoPdf = Storage::disk('public')->get($item->ruta_documento);
-                    
-                    $nombreEnZip = "Atencion_{$item->id}_{$item->dni}.pdf";
+                unset($lote);
+                gc_collect_cycles();
+            }, 'personales_atenciones.id', 'id');
 
-                    $zip->addFromString($nombreEnZip, $contenidoPdf);
-                    $archivosAgregados++;
+            $cerrado = $zip->close();
+
+            if (!$cerrado) {
+                if (file_exists($rutaZipTemporal)) {
+                    @unlink($rutaZipTemporal);
                 }
+
+                $this->dispatch(
+                    'alerta-actualizado',
+                    titulo: 'Error',
+                    mensaje: 'No se pudo finalizar la generación del archivo ZIP.',
+                    tipo: 'error'
+                );
+                return;
             }
 
-            $zip->close();
-
             if ($archivosAgregados > 0) {
-                return response()->download($rutaZipTemporal)->deleteFileAfterSend(true);
+                return response()->download($rutaZipTemporal, $nombreZip)->deleteFileAfterSend(true);
+            }
+
+            if (file_exists($rutaZipTemporal)) {
+                @unlink($rutaZipTemporal);
             }
         }
 
@@ -2200,5 +2246,4 @@ class Activos extends Component
             tipo: 'error'
         );
     }
-
 }

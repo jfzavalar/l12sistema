@@ -386,7 +386,8 @@
                                         @endif
                                         @if ($item->ruta_documento)
                                             <a type="button" class="btn btn-outline-info btn-xs"
-                                                href="{{ asset('storage/' . $item->ruta_documento) }}" target="_blank">
+                                                href="{{ asset('storage/' . $item->ruta_documento) }}"
+                                                target="_blank">
                                                 <i class="fa-solid fa-eye"></i> <i
                                                     class="fa-solid fa-file-signature"></i><br> Firmado
                                             </a>
@@ -403,7 +404,8 @@
                                         @endif
                                         @if ($item->ruta_evidencia)
                                             <a type="button" class="btn btn-outline-dark btn-xs"
-                                                href="{{ asset('storage/' . $item->ruta_evidencia) }}" target="_blank">
+                                                href="{{ asset('storage/' . $item->ruta_evidencia) }}"
+                                                target="_blank">
                                                 <i class="fa-solid fa-eye"></i> <i
                                                     class="fa-solid fa-receipt"></i><br> Evidencia
                                             </a>
