@@ -234,9 +234,8 @@ class Activos extends Component
         $bien_ip,
         $datos_bien;
 
-    public $pdf_acta;
-
-    public $bandera_documento = "EVIDENCIA";
+    public $pdf_acta="";
+    public $pdf_acta_evidencia="";
 
     public function updatedEnviadoLima($value)
     {
@@ -693,7 +692,7 @@ class Activos extends Component
         $this->tipo_documento = "CONTRATO";
 
         // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR EVIDENCIAS PDF
-        $this->bandera_documento = "EVIDENCIA";
+        // $this->bandera_documento = "EVIDENCIA";
 
         // ABRIR MODAL NUEVO - EDITAR
         $this->modalNuevoEditarAbrir = true;
@@ -739,7 +738,7 @@ class Activos extends Component
                 $usuario_cargo = auth()->user()->cargo;
 
                 // GUARDAR DOCUMENTO
-                $ruta_evidencia = $this->guardar_acta();
+                // $ruta_evidencia = $this->guardar_acta();
 
                 // OBTENEMOS LOS DATOS DEL INFORMATICO SELECCIONADO PARA FIRMAR EL ACTA
                 $iinformatico = User::select('datos')
@@ -759,6 +758,7 @@ class Activos extends Component
                     'celinstitucional' => $this->celinstitucional,
                     'correopersonal' => $this->correopersonal,
                     'correoinstitucional' => $this->correoinstitucional,
+
                     // DATOS DEL PERSONAL 
                     'personal_id' => $this->personal_id,
 
@@ -808,7 +808,7 @@ class Activos extends Component
                     'tiempo_atencion' => $this->tiempo_atencion,
                     'respuesta' => $this->respuesta,
                     'conformidad' => $this->conformidad,
-                    'ruta_evidencia' => $ruta_evidencia,
+                    // 'ruta_evidencia' => $this->ruta_evidencia,
                     // 'ruta_documento' => $this->ruta_documento,
                     'informatico_dni' => $this->informatico_dni,
                     'informatico' => $iinformatico->datos ?? null,
@@ -919,7 +919,7 @@ class Activos extends Component
         $this->seccionServicio = "";
 
         // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR EVIDENCIAS PDF
-        $this->bandera_documento = "EVIDENCIA";
+        // $this->bandera_documento = "EVIDENCIA";
 
         // DATOS DE LA PERSONA
         $this->atencion_id = $ipersonalatencion->id;
@@ -1072,9 +1072,9 @@ class Activos extends Component
 
 
                 // FUNCIÓN PARA CARGAR DOCUMENTO
-                $ruta_evidencia = $this->pdf_acta
-                    ? $this->guardar_acta()
-                    : $ipersonalatencion->ruta_evidencia;
+                // $ruta_evidencia = $this->pdf_acta
+                //     ? $this->guardar_acta()
+                //     : $ipersonalatencion->ruta_evidencia;
 
 
                 // OBTENEMOS LOS DATOS DEL INFORMATICO SELECCIONADO PARA FIRMAR EL ACTA
@@ -1144,8 +1144,8 @@ class Activos extends Component
                     'tiempo_atencion' => $this->tiempo_atencion,
                     'respuesta' => $this->respuesta,
                     'conformidad' => $this->conformidad,
-                    'ruta_evidencia' => $ruta_evidencia,
-                    'ruta_documento' => $this->ruta_documento,
+                    // 'ruta_evidencia' => $this->ruta_evidencia,
+                    // 'ruta_documento' => $this->ruta_documento,
                     'informatico_dni' => $this->informatico_dni,
                     'informatico' => $iinformatico->datos ?? null,
                     'activo' => '1',
@@ -1239,7 +1239,7 @@ class Activos extends Component
         $this->seccionServicio = "disabled";
 
         // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR EVIDENCIAS PDF
-        $this->bandera_documento = "EVIDENCIA";
+        // $this->bandera_documento = "EVIDENCIA";
 
         // DATOS DE LA PERSONA
         $this->atencion_id = $ipersonalatencion->id;
@@ -1795,35 +1795,33 @@ class Activos extends Component
 
         $this->pdf_acta = null; // 🔥 CLAVE
 
-
-        // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR ACTA PDF
-        $this->bandera_documento = "ACTA";
-
         // ABRIR MODAL CARGAR PDF
         $this->modalPDFCargar = true;
     }
 
-    public function actualizar_pdf()
+    public function actualizar_pdf(): void
     {
-        // ===== DATOS PERSONAL =====
-        $iatencion = PersonalesAtencione::where('id', $this->atencion_id)->firstOrFail();
-
-        $this->dni = $iatencion->dni;
-        // $this->cod_patrimonial = $isoporte->bien_cod_patrimonial;
-
-        // Validar solo el PDF
         $this->validate([
-            'pdf_acta' => 'required|file|mimes:pdf|max:5120'
+            'pdf_acta' => 'required|file|mimes:pdf|mimetypes:application/pdf|max:307200',
         ]);
 
+        $iatencion = PersonalesAtencione::where('id', $this->atencion_id)->firstOrFail();
+        $this->dni = $iatencion->dni;
+        $rutaAnterior = $iatencion->ruta_documento;
+        $rutaDocumento = null;
+
         try {
+            DB::transaction(function () use ($iatencion, &$rutaDocumento) {
+                $usuario = auth()->user()?->datos ?? auth()->user()?->name ?? 'sistema';
 
-            DB::transaction(function () use ($iatencion) {
+                $carpeta = 'archivos/informatica/atenciones/actas';
+                $nombreArchivo = 'Acta_' . $this->atencion_id . '_' . now()->format('Ymd_His') . '.pdf';
 
-                $usuario = auth()->user()->datos;
+                $rutaDocumento = $this->pdf_acta->storeAs($carpeta, $nombreArchivo, 'public');
 
-                // Ruta actual
-                $rutaDocumento = $this->actualizar_acta();
+                if (! $rutaDocumento) {
+                    throw new \RuntimeException('No se pudo almacenar el acta en PDF.');
+                }
 
                 $iatencion->update([
                     'ruta_documento' => $rutaDocumento,
@@ -1831,9 +1829,11 @@ class Activos extends Component
                 ]);
             });
 
-            $this->reset('pdf_acta');
+            if ($rutaAnterior && $rutaAnterior !== $rutaDocumento && Storage::disk('public')->exists($rutaAnterior)) {
+                Storage::disk('public')->delete($rutaAnterior);
+            }
 
-            // CERRAR EL MODAL
+            $this->reset(['pdf_acta']);
             $this->modalPDFCargar = false;
 
             $this->dispatch(
@@ -1843,8 +1843,11 @@ class Activos extends Component
                 tipo: 'success'
             );
         } catch (\Throwable $e) {
-
             report($e);
+
+            if ($rutaDocumento && Storage::disk('public')->exists($rutaDocumento)) {
+                Storage::disk('public')->delete($rutaDocumento);
+            }
 
             $this->pdf_acta = null;
 
@@ -1861,37 +1864,35 @@ class Activos extends Component
     {
         $this->atencion_id = $atencion_id;
 
-        $this->pdf_acta = null; // 🔥 CLAVE
-
-
-        // CAMBIAR EL VALOR DE LA BANDERA PARA PODER CARGAR ACTA PDF
-        $this->bandera_documento = "EVIDENCIA";
+        $this->pdf_acta_evidencia = null; // 🔥 CLAVE
 
         // ABRIR MODAL CARGAR PDF
         $this->modalPDFEvidenciaCargar = true;
     }
 
-    public function actualizar_pdf_evidencia()
+    public function actualizar_pdf_evidencia(): void
     {
-        // ===== DATOS PERSONAL =====
-        $iatencion = PersonalesAtencione::where('id', $this->atencion_id)->firstOrFail();
-
-        $this->dni = $iatencion->dni;
-        // $this->cod_patrimonial = $isoporte->bien_cod_patrimonial;
-
-        // Validar solo el PDF
         $this->validate([
-            'pdf_acta' => 'required|file|mimes:pdf|max:5120'
+            'pdf_acta_evidencia' => 'required|file|mimes:pdf|mimetypes:application/pdf|max:307200',
         ]);
 
+        $iatencion = PersonalesAtencione::where('id', $this->atencion_id)->firstOrFail();
+        $this->dni = $iatencion->dni;
+        $rutaAnterior = $iatencion->ruta_evidencia;
+        $rutaEvidencia = null;
+
         try {
+            DB::transaction(function () use ($iatencion, &$rutaEvidencia) {
+                $usuario = auth()->user()?->datos ?? auth()->user()?->name ?? 'sistema';
 
-            DB::transaction(function () use ($iatencion) {
+                $carpeta = 'archivos/informatica/atenciones/evidencias';
+                $nombreArchivo = 'Evidencia_' . $this->atencion_id . '_' . now()->format('Ymd_His') . '.pdf';
 
-                $usuario = auth()->user()->datos;
+                $rutaEvidencia = $this->pdf_acta_evidencia->storeAs($carpeta, $nombreArchivo, 'public');
 
-                // Ruta actual
-                $rutaEvidencia = $this->actualizar_acta();
+                if (! $rutaEvidencia) {
+                    throw new \RuntimeException('No se pudo almacenar la evidencia en PDF.');
+                }
 
                 $iatencion->update([
                     'ruta_evidencia' => $rutaEvidencia,
@@ -1899,10 +1900,11 @@ class Activos extends Component
                 ]);
             });
 
-            $this->reset('pdf_acta');
+            if ($rutaAnterior && $rutaAnterior !== $rutaEvidencia && Storage::disk('public')->exists($rutaAnterior)) {
+                Storage::disk('public')->delete($rutaAnterior);
+            }
 
-            // CERRAR EL MODAL
-            $this->modalPDFCargar = false;
+            $this->reset(['pdf_acta_evidencia']);
             $this->modalPDFEvidenciaCargar = false;
 
             $this->dispatch(
@@ -1912,10 +1914,13 @@ class Activos extends Component
                 tipo: 'success'
             );
         } catch (\Throwable $e) {
-
             report($e);
 
-            $this->pdf_acta = null;
+            if ($rutaEvidencia && Storage::disk('public')->exists($rutaEvidencia)) {
+                Storage::disk('public')->delete($rutaEvidencia);
+            }
+
+            $this->pdf_acta_evidencia = null;
 
             $this->dispatch(
                 'alerta-actualizado',
@@ -1924,100 +1929,6 @@ class Activos extends Component
                 tipo: 'error'
             );
         }
-    }
-
-
-    // ============================================================================================================================
-    // CAGAR PDF
-    // ============================================================================================================================
-
-    private function guardar_acta()
-    {
-        if (!$this->pdf_acta) {
-            return null;
-        }
-
-        if ($this->bandera_documento === 'EVIDENCIA') {
-
-            $directorio = 'archivos/informatica/atenciones/evidencias';
-
-            // Si ya existe una ruta, reutilizar el nombre
-            if (!empty($this->ruta_evidencia)) {
-                $fileName = basename($this->ruta_evidencia);
-
-                // Opcional: eliminar el archivo anterior antes de guardar
-                Storage::disk('public')->delete($this->ruta_evidencia);
-            } else {
-                $fileName = now()->timestamp . '_' . $this->dni . '_EVIDENCIA.pdf';
-            }
-
-            return $this->pdf_acta->storeAs(
-                $directorio,
-                $fileName,
-                'public'
-            );
-        }
-
-        $directorio = 'archivos/informatica/atenciones/actas';
-
-        if (!empty($this->ruta_documento)) {
-            $fileName = basename($this->ruta_documento);
-
-            Storage::disk('public')->delete($this->ruta_documento);
-        } else {
-            $fileName = now()->timestamp . '_' . $this->dni . '_ACTA.pdf';
-        }
-
-        return $this->pdf_acta->storeAs(
-            $directorio,
-            $fileName,
-            'public'
-        );
-    }
-
-    private function editar_acta($personal_id)
-    {
-        $this->personal_id = $personal_id;
-    }
-
-    private function actualizar_acta()
-    {
-        $iatencion = PersonalesAtencione::findOrFail($this->atencion_id);
-
-        if ($this->bandera_documento === "EVIDENCIA") {
-            $rutaDocumento = $iatencion->ruta_evidencia;
-        } else {
-            $rutaDocumento = $iatencion->ruta_documento;
-        }
-
-        if (!$this->pdf_acta) {
-            return $rutaDocumento;
-        }
-
-        // Si no existe archivo previo
-        if (!$rutaDocumento) {
-            return $this->guardar_acta();
-        }
-
-        $fileName = basename($rutaDocumento);
-        $directory = dirname($rutaDocumento);
-
-        if (Storage::disk('public')->exists($rutaDocumento)) {
-            Storage::disk('public')->delete($rutaDocumento);
-        }
-
-        return $this->pdf_acta->storeAs(
-            $directory,
-            $fileName,
-            'public'
-        );
-    }
-
-    public function pdf_cerrar()
-    {
-        // CERRAR MODAL CARGAR PDF
-        $this->modalPDFCargar = false;
-        $this->modalPDFEvidenciaCargar = false;
     }
 
     // FUNCIÓN PARA MODAL ENVIAR CORREO

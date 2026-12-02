@@ -650,7 +650,7 @@
                                                     class="form-control form-control-xs text-uppercase"
                                                     wire:model="sgf">
                                             </div>
-                                            <div class="col-12 col-xl">
+                                            {{-- <div class="col-12 col-xl">
                                                 <label for="txtobservacion" class="fw-bold fs-6">CARGAR
                                                     EVIDENCIA</label>
                                                 <div class="input-group">
@@ -669,7 +669,7 @@
                                                         @endif
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div> --}}
                                             @if ($servicio_id === 7 || $servicio === 'DIGITALIZACION - CARPETAS')
                                                 <div class="col-12 col-xl">
                                                     <label for="txtncopias" class="fw-bold fs-6"># DE COPIAS</label>

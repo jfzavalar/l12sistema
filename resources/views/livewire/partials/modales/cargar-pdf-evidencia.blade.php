@@ -11,7 +11,7 @@
                 <div class="modal-body">
                     <fieldset class="border p-3 rounded mb-3">
                         <legend class="float-none w-outo px-3 fs-6 fw-bold text-muted text-center rounded bg-{{ $colorHeaderModal }}">CARGA EVIDENCIA</legend>
-                        <input type="file" class="form-control form-control-xs" id="filecontrato" aria-describedby="inputGroupFileAddon04" aria-label="Upload" accept="application/pdf" wire:model="pdf_acta">
+                        <input type="file" class="form-control form-control-xs" id="fileEvidencia" aria-describedby="inputGroupFileEvidencia" aria-label="Upload" accept="application/pdf" wire:model="pdf_acta_evidencia">
                     </fieldset>      
                 </div>
                 <div class="modal-footer">
