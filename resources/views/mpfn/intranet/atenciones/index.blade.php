@@ -13,14 +13,14 @@
                 </button>
             </li>
         @endcan
-        {{-- @can('mpfn.intranet.atencionesincidencias.index')
+        @can('mpfn.intranet.atencionesincidencias.index')
             <li class="nav-item" role="presentation">
                 <button class="nav-link" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile"
                     type="button" role="tab" aria-controls="pills-profile" aria-selected="false">
                     <i class="fa-solid fa-gear"></i> ADMINISTRAR INCIDENCIAS/SOLICITUDES
                 </button>
             </li>
-        @endcan --}}
+        @endcan
     </ul>
     <hr>
     <div class="tab-content" id="pills-tabContent">
@@ -31,9 +31,9 @@
             @endcan
         </div>
         <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab" tabindex="0">
-            {{-- @can('mpfn.intranet.atencionesincidencias.index')
+            @can('mpfn.intranet.atencionesincidencias.index')
                 <livewire:intranet.atenciones.serviciosdetalles-component />
-            @endcan --}}
+            @endcan
         </div>
     </div>
 @endsection

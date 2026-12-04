@@ -56,10 +56,10 @@ class Activos extends Component
     public $modalPDFEvidenciaCargar = false;
 
     // VARIABLES PARA ADMINISTRAR MODALES
-    public $colorHeaderModal, $textoHeaderModal;
-    public $colorNuevoEditar, $textoNuevoEditar;
-    public $colorGuardarActualizar, $textoGuardarActualizar;
-    public $colorAgregar;
+    public $colorHeaderModal = "", $textoHeaderModal = "";
+    public $colorNuevoEditar = "", $textoNuevoEditar = "";
+    public $colorGuardarActualizar = "", $textoGuardarActualizar = "";
+    public $colorAgregar = "";
 
 
     //VARIABLES PARA OCULTAR Y MOSTRAR TXT_OTROS
@@ -67,26 +67,26 @@ class Activos extends Component
     public $mostrarotrosp = "d-none", $mostrarotrosc = "d-none", $mostrarcargafoto = "d-none";
 
     //VARIABLES PARA BLOQUEAR SECCIONES
-    public $seccionFoto,
-        $seccionPersona,
-        $seccionPersonal,
-        $seccionServicio;
+    public $seccionFoto = "",
+        $seccionPersona = "",
+        $seccionPersonal = "",
+        $seccionServicio = "";
 
     // VARIABLES DE FUNCION GUARDAR O ACTUALIZAR
-    public $funcionGuardarActualizar;
+    public $funcionGuardarActualizar = "";
 
     // VARIABLES INPUTS DE BUSQUEDA
-    public $search,
-        $searchi,
-        $searchhistorial,
-        $searchpersonas,
-        $searchsedes,
-        $searchdependencias,
-        $searchdespachos,
-        $searchcargos,
-        $searchservicios,
-        $searchincidenciasolicitud,
-        $searchbienes;
+    public $search = "",
+        $searchi = "",
+        $searchhistorial = "",
+        $searchpersonas = "",
+        $searchsedes = "",
+        $searchdependencias = "",
+        $searchdespachos = "",
+        $searchcargos = "",
+        $searchservicios = "",
+        $searchincidenciasolicitud = "",
+        $searchbienes = "";
 
     public function updatingSearch()
     {
@@ -234,8 +234,8 @@ class Activos extends Component
         $bien_ip,
         $datos_bien;
 
-    public $pdf_acta="";
-    public $pdf_acta_evidencia="";
+    public $pdf_acta = "";
+    public $pdf_acta_evidencia = "";
 
     public function updatedEnviadoLima($value)
     {
